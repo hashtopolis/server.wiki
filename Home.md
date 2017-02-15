@@ -17,7 +17,7 @@ If you want to migrate/update from an old Hashtopus/Hashtopussy installation, se
 
 # Manual
 
-- [Client](Client-Manual)
 - [Server](Server-Manual)
+- [Client](Client-Manual)
 
 
