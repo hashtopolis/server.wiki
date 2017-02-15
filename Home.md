@@ -16,6 +16,7 @@ If you want to migrate/update from an old Hashtopus/Hashtopussy installation, se
 
 # Manual
 
-A detailed manual about how to configure and use Hashtopussy is available here: [[Manual]]
+- [Client](Client-Manual)
+- [Server](Server-Manual)
 
 
