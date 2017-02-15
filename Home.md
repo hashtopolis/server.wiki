@@ -1,4 +1,4 @@
-Welcome to the hashtopussy wiki!
+TODO: write some introduction text to Hashtopussy here
 
 # Setup
 
@@ -14,8 +14,8 @@ If you want to migrate/update from an old Hashtopus/Hashtopussy installation, se
 - [[Prerequisites]]
 - [[Registration]]
 
-# Usage
+# Manual
 
---> find good structure for this, better make a separate wiki page for this
+A detailed manual about how to configure and use Hashtopussy is available here: [[Manual]]
 
 
