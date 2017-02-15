@@ -7,7 +7,7 @@ Welcome to the hashtopussy wiki!
 - [[Prerequisites]]
 - [[Installation]]
 
-- [[Migration]]
+If you want to migrate/update from an old Hashtopus/Hashtopussy installation, see here: [[Migration]]
 
 ## Client
 
