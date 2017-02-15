@@ -6,6 +6,7 @@ Welcome to the hashtopussy wiki!
 
 - [[Prerequisites]]
 - [[Installation]]
+
 - [[Migration]]
 
 ## Client
@@ -17,8 +18,4 @@ Welcome to the hashtopussy wiki!
 
 --> find good structure for this, better make a separate wiki page for this
 
-
-# Update/Migration
-
-See here: [[Migration]]
 
