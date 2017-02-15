@@ -4,14 +4,14 @@ TODO: write some introduction text to Hashtopussy here
 
 ## Server
 
-- [[Prerequisites]]
+- [[Server-Prerequisites]]
 - [[Installation]]
 
 If you want to migrate/update from an old Hashtopus/Hashtopussy installation, see here: [[Migration]]
 
 ## Client
 
-- [[Prerequisites]]
+- [[Client-Prerequisites]]
 - [[Registration]]
 
 # Manual
