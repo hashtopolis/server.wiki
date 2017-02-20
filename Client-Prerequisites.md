@@ -16,6 +16,8 @@ TODO: are there any required things installed? .NET?
 
 TODO: add the required mono libraries which need to be installed (preferable as apt-get command, as most people use this)
 
+TODO: 7z binary is also required to be installed previous
+
 ## Mac OS X
 
 TODO: Here nearly the same stuff is required as with linux, just here we need to install it with brew (this is the way I know, there might be others)
