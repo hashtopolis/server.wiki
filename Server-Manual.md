@@ -1,3 +1,6 @@
+TODO: write somehwere a bit about the blacklist feature
+TODO: write about how to update the agent binary
+
 # Get Started
 
 ## Initial Configuration
