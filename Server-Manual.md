@@ -2,9 +2,9 @@ TODO: write somehwere a bit about the blacklist feature
 
 TODO: write about how to update the agent binary
 
-# Get Started
+## Get Started
 
-## Initial Configuration
+### Initial Configuration
 
 Adjust the configuration variables to your need:
 
@@ -17,7 +17,7 @@ Adjust the configuration variables to your need:
 - **Statustimer** How often should agent report its status during cracking in seconds. Default: 5
 - **Timefmt** Date/time format to display in admin (see PHP function date() for this)
 
-## Users
+### Users
 
 One of the largest differences between Hashtopus and Hashtopussy are user accounts. These accounts allow you to set user privileges to specific users.
 
@@ -27,7 +27,7 @@ One of the largest differences between Hashtopus and Hashtopussy are user accoun
 - **Superuser** (30): Has read/write on everything except creating other users or modifying user accounts and server config.
 - **Admin** (50): All hail our dark lord and master!
 
-## Pre-configured Tasks
+### Pre-configured Tasks
 
 As you might have noticed, you often apply the same kind of attacks against every hashlist you acquire .
 It would be a waste of time to create tasks every time. That's why Hashtopussy has Pre-configured tasks 
@@ -35,16 +35,16 @@ Pre-configured tasks look like normal tasks but they are not directly attached t
 Once you upload a new hashlist, you can select which of the Pre-configured tasks you want to apply to it.
 Hashtopussy will then duplicate those tasks for that specific hashlist and execute them in the defined priority.
 
-# Features Documentation
+## Features Documentation
 
-## Server Configuration
+### Server Configuration
 
 Allows you to set configuration values for your server. TODO: Describe some of the configuration values here.
 You also have a set of DB-cleaning tools in case you get yourself into some inconsistency trouble.
 
 TODO: write something about the new Logging feature here
 
-## Hashcat Releases
+### Hashcat Releases
 
 Hashtopussy employs distribution mechanism to ensure that every agent will have the newest possible Hashcat release.
 This section contains list of defined Hashcat releases. 
@@ -58,7 +58,7 @@ As the name suggests, this is the place to define new Hashcat releases.
 Every time you open this form, it will be pre-filled by the data of the last release. 
 The URL has to be absolute. All files are separated by a new line.
 
-## Files
+### Files
 
 Think of this as a file server. Every word list and rule set needs to be added to this list before you can use it in your tasks. You have three ways of adding files:
 
@@ -73,7 +73,7 @@ You can mark any file as "Secret" using the checkbox in the column with a lock i
 
 For a better management the rules and wordlist files are separated. This makes it easier to keep the overview over the available wordlist and rules which are on the server. On the client side it doesn't matter if a file is from the rule or wordlist section.
 
-## Pre-conf Tasks
+### Pre-conf Tasks
 
 There are three types of tasks in Hashtopussy. Tasks, Supertasks, and Pre-configured Tasks. They are actually the same thing with one difference: 
 While regular tasks NEED to be assigned to a specific hashlist, pre-configured and supertasks do not. Pre-conf task and supertasks can't have any agents assigned or any chunks dispatched. 
@@ -83,7 +83,7 @@ Once defined, you will be allowed to apply these tasks to every hashlist you upl
 
 Tasks can only be added to a supertask if they are first created as a pre-configured task.
 
-## New Task
+### New Task
 
 In this form, you can define a new task (it can be pre-configured).
 Every task needs to have a name, it's REALLY a good idea to keep names organized once you have many of them. 
@@ -102,13 +102,13 @@ If you have already uploaded something into Global files, you see another table 
 7-Zip archives when added will show the file extention as ".???" Hashtopussy does not know the name of the file inside of the archive so you must use the file name inside the archive in the task command line. 
 Example: `Wordlist.7z` contains the file `Wordlist.txt` the command line will need to be manualy changed from `Wordlist.???` to `Wordlist.txt`
 
-## New Agent
+### New Agent
 
 On the top of the page, you see the available Agent applications. There you can download the desired newest Agent on the server. Download one executable on all machines intended for cracking hashes. 
 
 Once executed, the agent will ask for registration voucher. That's what is the form on the page for. You can generate as many vouchers as you want. These vouchers are one-time tickets to allow agent registration. Once the registration is successful, the agent will receive a connection token and will never ask for a password unless you delete that token or delete the agent from the administration panel.
 
-## Agents
+### Agents
 
 Assuming you have your agents registered, you will see them in this list along with lots of useful information:
 
@@ -129,7 +129,7 @@ On this page, you can see all of the information from before plus some more.
 - **Trust** only trusted agents will be allowed to crack tasks with secret hashlist or files 
 - **Error ignoring** the agent will not be deactivated if an error occurs.
 
-## Hashlists
+### Hashlists
 
 A hashlist, as the name suggests, is a list of hashes, even if there should be only one hash in it. In this table you can see all your hashlists, along with information how many hashes there are and how many of them are cracked. You can also see the hash type and you have some options like deleting the hashlist or importing/exporting pre-cracked hashes. These option allows easy synchronizing between multiple Hashtopussy instances or even between off-line Hashcat instances and Hashtopussy. 
 
@@ -137,7 +137,7 @@ Be sure to set correct field separator in Server configuration. The hashlist nam
 
 If you have some tasks pre-configured, you can see them in the list at the bottom. Checking any of them and clicking the 'Create' button will result in duplicating the pre-conf tasks and turning the copies into regular tasks attached to this hashlist. The priority of these new tasks will be sum of the maximum priority of the regular tasks and the priority of their pre-conf originals.
 
-## New Hashlist
+### New Hashlist
 
 Again, every hashlist needs to have a name (this one here is mandatory, it won't be generated if omitted). 
 Hashlist format specifies whether the hashlist is a text file with many hashes, HCCAPX file with network captures or binary hashlist (used for TrueCrypt 512B headers but not limited to that size). 
@@ -146,7 +146,7 @@ Below you have an option to select where to get the hashes from. You are already
 
 Please note that creating text-based hashlists takes some time. For multi-million hashes, that will go into minutes and that's on well configured MySQL server and sorted list. If you miss-configure your MySQL server and don't sort your hashlist (that's really a MUST), you might as well end up waiting several hours. This is a MySQL limitation and there is really nothing we can do about it, unless optimizing as good as possible. 
 
-## New Superhashlist
+### New Superhashlist
 
 Sometimes you find yourself in a situation where you have multiple hashlists of the same hash type. Naturally, the fastest way is to merge them as one and crack all at once. But what if they are from different sources and the results should never be mixed? 
 
@@ -154,7 +154,7 @@ The superhashlist is the feature to solve this problem. Once you have created so
 
 However, if any of the contained hashlists is marked as secret, hashes from this hashlist will not be given to untrusted agents to crack. Should the superhashlist itself be marked as secret, no task cracking this superhashlist will be given to untrusted agent in the first place.
 
-## Tasks
+### Tasks
 
 Let's assume you have created a hashlist and either assigned a bunch of pre-conf tasks to it or simply created new tasks from scratch, just for this hashlist. You can see them in this list. The information shown to you are:
 
@@ -186,7 +186,7 @@ The table under it shows information about agents assigned to this task:
 - **Action** Lets you unassign the agent from this task. Keep in mind that if it's the highest priority task, the agent will return to it just after finishing its chunk.
 - **Show All Assignments** is an option that allows you to see stats on a task without clients currently assigned. If a client spent time assigned to the task its data should be seen such as key space searched and time spent.
 
-## Chunk Activity
+### Chunk Activity
 
 Last and also very informative table shows the actual chunks that were dispatched in this task. You see numerous values there:
 
@@ -199,7 +199,7 @@ Last and also very informative table shows the actual chunks that were dispatche
 
 A good place to monitor overall cracking activity.
 
-## Hashtypes
+### Hashtypes
 
 Hashcat gets constantly developed and often new hashtypes get added. To be flexible Hashtopussy provides the possibility for the server admin to add new Hashcat algorithms. Even if you use a customized Hashcat with some special algorithm. To add a new type you just need to add the -m number of Hashcat and the name of it.
 
