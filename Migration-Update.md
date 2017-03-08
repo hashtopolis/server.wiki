@@ -1,0 +1,7 @@
+The migration from Hashtopus is not a straight forward process. There were a lot of changes on the DB structure and a lot of new features got added.
+
+We recommend that you set up a completely new instance of Hashtopussy and then migrate wordlists manually from your previous install.
+
+## Upgrade
+
+Starting from version 0.2.0-beta we provide upgrade scripts so later you can easily upgrade your Hashtopussy installation by just pulling updates from the repository and then run the provided upgrade scripts to apply changes in the DB structure or content.
