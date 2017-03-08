@@ -2,7 +2,7 @@ Depending on which OS you want to run the client you need various prerequisites.
 
 ## Windows
 
-TODO: are there any required things installed? .NET?
+.NET 4.5 Run-time is needed, the included client provided will only run on 64-bit machines.
 
 ## Linux
 
