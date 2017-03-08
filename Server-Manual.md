@@ -88,8 +88,8 @@ Tasks can only be added to a supertask if they are first created as a pre-config
 In this form, you can define a new task (it can be pre-configured).
 Every task needs to have a name, it's REALLY a good idea to keep names organized once you have many of them. 
 The command line entered is not the actual final command line, it will be enriched with more parameters which is the reason you can't use them here (as the form informs you). An example of command line would be: 
-`-a 0 #HL# words.txt`, provided that you would check words.txt in the table on the right (read below). 
-Choose an existing hashlist or a pre-configured task. 
+`-a 0 #HL# words.txt`, provided that you would check `words.txt` in the table on the right (read below). 
+Finally, Choose an existing hashlist or a pre-configured task. 
 
 Following are some tweaking parameters: 
 
