@@ -21,7 +21,7 @@ Example: `-a1 #HL# Wordlist.Left Wordlist.Right`
 ###Brute-force
 Example: `-a3 #HL# ?a?a?a?a?a?a`
 Example: `-a3 #HL# -1 Custom.hcchar ?1?1?1?1?1?1`
-Custom character files can and should be specified especially when dealing with special characters in masks. Simply place the characters you wish to run into a txt document and place it into your command like any other wordlist. Be sure you specify the custom mask option (-1,-2,-3,-4) before the hcchar file. This prevents nasty command line confusion with special/escape characters.
+Custom character files can and should be specified especially when dealing with special characters in masks. Simply place the characters you wish to run into a txt document and place the file into your command like any other wordlist. Be sure you specify the custom mask option (-1,-2,-3,-4) before the hcchar file. This prevents nasty command line confusion with special/escape characters.
 
 ###Hybrid
 Example:`-a6 #HL# Wordlist.txt ?a?a?a?a?a?a`
