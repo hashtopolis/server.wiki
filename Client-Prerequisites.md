@@ -18,4 +18,4 @@ TODO: add the required mono libraries which need to be installed (preferable as 
 
 ## Mac OS X
 
-TODO: Here nearly the same stuff is required as with linux, just here we need to install it with brew (this is the way I know, there might be others)
+Download the latest mono run-time from the mono-project website http://www.mono-project.com/download/#download-mac, install the package
