@@ -18,7 +18,7 @@ TODO: add the required mono libraries which need to be installed (preferable as 
 
 ## Mac OS X
 
-To run the ```hashtopussy.exe``` on Mac OS X you need to call it with mono: ```mono hashtopussy.exe```
+To run the ```hashtopussy.exe``` on Mac OS X you need to call it with mono: ```mono hashtopussy.exe```.
 There are two ways to install mono:
 
 Use Brew: ```brew install mono```
