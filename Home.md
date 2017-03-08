@@ -15,7 +15,7 @@ In this manual and in Hashtopussy itself, we use several terms. So let's make th
 - [[Server-Prerequisites]]
 - [[Installation]]
 
-If you want to migrate/update from an old Hashtopus/Hashtopussy installation, see here: [[Migration]]
+If you want to migrate/upgrade from an old Hashtopus/Hashtopussy installation, see here: [[Migration/Update]]
 
 ### Client
 
