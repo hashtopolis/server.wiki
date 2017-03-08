@@ -18,4 +18,9 @@ TODO: add the required mono libraries which need to be installed (preferable as 
 
 ## Mac OS X
 
-Download the latest mono run-time from the mono-project website http://www.mono-project.com/download/#download-mac, install the package
+To run the ```hashtopussy.exe``` on Mac OS X you need to call it with mono: ```mono hashtopussy.exe```
+There are two ways to install mono:
+
+Use Brew: ```brew install mono```
+
+Or download the latest mono run-time from the mono-project website [http://www.mono-project.com/download/#download-mac](http://www.mono-project.com/download/#download-mac) and install the package
