@@ -4,7 +4,7 @@ We recommend that you set up a completely new instance of Hashtopussy and then m
 
 ## Upgrade
 
-Starting from version 0.2.0-beta we provide upgrade scripts so later you can easily upgrade your Hashtopussy installation by just pulling updates from the repository and then run the provided upgrade scripts to apply changes in the DB structure or content.
+Starting from version 0.2.0-beta we provide upgrade scripts (located in the install/updates/ folder) so later you can easily upgrade your Hashtopussy installation by just pulling updates from the repository and then run the provided upgrade scripts to apply changes in the DB structure or content.
 
 Important: You need to run all update scripts starting from the old version number up to the newest version which you checked out.
 
