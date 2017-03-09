@@ -1,4 +1,4 @@
-### An Agent doesn't get assigned to a task even if he has the highest priority
+#### An Agent doesn't get assigned to a task even if he has the highest priority
 
 There are two cases which can cause this:
 
