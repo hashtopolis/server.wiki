@@ -1,4 +1,4 @@
-## How to notifications work
+## How notifications work
 
 TODO: available notification types
 TODO: describe some actions
