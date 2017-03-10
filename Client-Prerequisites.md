@@ -6,6 +6,8 @@ Depending on which OS you want to run the client you need various prerequisites.
 
 ## Linux
 
+### Ubuntu
+
 `sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys 3FA7E0328081BFF6A14DA29AA6A19B38D3D831EF`
 
 `echo "deb http://download.mono-project.com/repo/debian wheezy main" | sudo tee /etc/apt/sources.list.d/mono-xamarin.list`
@@ -15,6 +17,21 @@ Depending on which OS you want to run the client you need various prerequisites.
 `apt-get install mono-complete ca-certificates-mono` to install desired runtime environment.
 
 TODO: add the required mono libraries which need to be installed (preferable as apt-get command, as most people use this)
+
+### Debian (Jessie)
+
+`sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys 3FA7E0328081BFF6A14DA29AA6A19B38D3D831EF`
+
+`echo "deb http://download.mono-project.com/repo/debian wheezy main" | sudo tee /etc/apt/sources.list.d/mono-xamarin.list`
+`echo "deb http://download.mono-project.com/repo/debian wheezy-libjpeg62-compat main" | sudo tee -a /etc/apt/sources.list.d/mono-xamarin.list`
+
+`sudo apt update && sudo apt upgrade`
+
+`sudo apt install mono-complete curl`
+
+If you are using https you will need to import your cert to the mono environment.
+
+`mono /usr/lib/mono/4.5/certmgr.exe -ssl https://{url}` 
 
 ## Mac OS X
 
