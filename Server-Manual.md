@@ -48,7 +48,6 @@ TODO: write something about the new Logging feature here
 
 Hashtopussy employs distribution mechanism to ensure that every agent will have the newest possible Hashcat release.
 This section contains list of defined Hashcat releases. 
-The installation SQL script comes with a pre-configured release pointing to the current version at the time of release, but as newer versions will be released, you will need to add them to your releases.  
 Root directory is simply the name of the Root directory inside the archive. 
 If a release is still used by some agent, you won't be allowed to delete it.
 
