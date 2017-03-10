@@ -24,7 +24,7 @@ If you want to migrate/upgrade from an old Hashtopus/Hashtopussy installation, s
 
 ## Manual
 
-- [Getting Started](Start)
+- [Getting Started](Getting-Started)
 - [Server](Server-Manual)
 - [Client](Client-Manual)
 
