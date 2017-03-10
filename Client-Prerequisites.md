@@ -16,6 +16,10 @@ Depending on which OS you want to run the client you need various prerequisites.
 
 `apt-get install mono-complete ca-certificates-mono` to install desired runtime environment.
 
+If you do not wish to install 'ca-certificates-mono` on your system you can just add your own Trusted Certificate by issuing the following command.
+
+`mono /usr/lib/mono/4.5/certmgr.exe -ssl https://{url}`
+
 TODO: add the required mono libraries which need to be installed (preferable as apt-get command, as most people use this)
 
 ### Debian (Jessie)
