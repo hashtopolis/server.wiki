@@ -4,3 +4,18 @@ To set up a Hashtopussy server you will need following components:
 - PHP 5.3 or higher (7.0 recommended)
 - php-mcrypt module
 - MySQL server 5.x with a database user with all privileges on a database
+
+### Ubuntu 16.10 Install Example
+[Hashtopussy Install video](https://youtu.be/u1ZDQLFV0Bo)
+`sudo apt update && sudo apt upgrade`
+`sudo apt install mysql-server`
+`mysql_secure_installation`
+`sudo apt install apache2`
+`systemctl status apache2`
+`sudo apt install libapache2-mod-php php-mcrypt php-mysql php`
+`sudo apt install git`
+`wget https://github.com/s3inlc/hashtopussy.git`
+`sudo mkdir /var/www/hashtopussy`
+`sudo cp -r * /var/www/hashtopussy`
+`sudo chown -R www-data:www-data /var/www/hashtopussy`
+`sudo apt install phpmyadmin`
