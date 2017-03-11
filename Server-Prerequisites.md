@@ -7,7 +7,9 @@ To set up a Hashtopussy server you will need following components:
 
 You may want to increase PHP parameters to accommodate your intended usage.
 `memory_limit = `
+
 `upload_max_filesize =`
+
 `post_max_size =`
 
 ### Ubuntu 16.10 Install Example
