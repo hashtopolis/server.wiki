@@ -30,3 +30,5 @@ To set up a Hashtopussy server you will need following components:
 `sudo chown -R www-data:www-data /var/www/hashtopussy`
 
 `sudo apt install phpmyadmin`
+
+`sudo rm -r /var/www/hashtopussy/install`
