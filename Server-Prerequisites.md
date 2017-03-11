@@ -7,6 +7,7 @@ To set up a Hashtopussy server you will need following components:
 
 ### Ubuntu 16.10 Install Example
 [Hashtopussy Install video](https://youtu.be/u1ZDQLFV0Bo)
+
 `sudo apt update && sudo apt upgrade`
 
 `sudo apt install mysql-server`
