@@ -5,6 +5,11 @@ To set up a Hashtopussy server you will need following components:
 - php-mcrypt module
 - MySQL server 5.x with a database user with all privileges on a database
 
+You may want to increase PHP parameters to accommodate your intended usage.
+`memory_limit = `
+`upload_max_filesize =`
+`post_max_size =`
+
 ### Ubuntu 16.10 Install Example
 [Hashtopussy Install video](https://youtu.be/u1ZDQLFV0Bo)
 
