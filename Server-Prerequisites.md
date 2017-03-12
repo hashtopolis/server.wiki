@@ -5,39 +5,47 @@ To set up a Hashtopussy server you will need following components:
 - php-mcrypt module
 - MySQL server 5.x with a database user with all privileges on a database
 
-You may want to increase PHP parameters to accommodate your intended usage.
+You may want to increase these PHP parameters to accommodate your intended usage.
 
-`memory_limit = `
+```
+memory_limit = ...
+upload_max_filesize = ...
+post_max_size = ...
+```
 
-`upload_max_filesize =`
+## Ubuntu 16.10 Install with Apache2
 
-`post_max_size =`
+### Video Tutorial (Thanks to winxp5421)
 
-### Ubuntu 16.10 Install Example
 [Hashtopussy Install video](https://youtu.be/u1ZDQLFV0Bo)
 
-`sudo apt update && sudo apt upgrade`
+### Installation procedure
 
-`sudo apt install mysql-server`
+Install required software:
+
+```
+sudo apt update && sudo apt upgrade
+sudo apt install mysql-server
+sudo apt install apache2
+sudo apt install libapache2-mod-php php-mcrypt php-mysql php
+sudo apt install git
+sudo apt install phpmyadmin
+```
+
+secure the mysql installation:
 
 `mysql_secure_installation`
 
-`sudo apt install apache2`
+clone the source code and put it into the www dir:
 
-`systemctl status apache2`
+```
+wget https://github.com/s3inlc/hashtopussy.git
+cd hashtopussy/src
+sudo mkdir /var/www/hashtopussy
+sudo cp -r * /var/www/hashtopussy
+sudo chown -R www-data:www-data /var/www/hashtopussy
+```
 
-`sudo apt install libapache2-mod-php php-mcrypt php-mysql php`
-
-`sudo apt install git`
-
-`wget https://github.com/s3inlc/hashtopussy.git`
-
-`sudo mkdir /var/www/hashtopussy`
-
-`sudo cp -r * /var/www/hashtopussy`
-
-`sudo chown -R www-data:www-data /var/www/hashtopussy`
-
-`sudo apt install phpmyadmin`
+cleanup:
 
 `sudo rm -r /var/www/hashtopussy/install`
