@@ -39,7 +39,7 @@ secure the mysql installation:
 clone the source code and put it into the www dir:
 
 ```
-wget https://github.com/s3inlc/hashtopussy.git
+git clone https://github.com/s3inlc/hashtopussy.git
 cd hashtopussy/src
 sudo mkdir /var/www/hashtopussy
 sudo cp -r * /var/www/hashtopussy
