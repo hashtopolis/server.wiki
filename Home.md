@@ -1,3 +1,5 @@
+# Hashtopussy Wiki
+
 ## Terminology
 
 In this manual and in Hashtopussy itself, we use several terms. So let's make them clear:
