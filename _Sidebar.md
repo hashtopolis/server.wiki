@@ -1,3 +1,5 @@
+[Home](https://github.com/s3inlc/hashtopussy/wiki)
+
 # Server
 ### Installation
 [Prerequisites](https://github.com/s3inlc/hashtopussy/wiki/Server-Prerequisites)
