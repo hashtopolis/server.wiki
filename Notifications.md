@@ -8,7 +8,11 @@ Hashtopussy includes currently the following available notification types:
 * **ChatBot**: Notification which will be sent via curl to a chat program like Slack, Mattermost etc. (Tested on Mattermost)
 * **Example**: This is basically just an example notification which is designed to demonstrate how a notification type can be defined. It's not very useful.
 
-TODO: describe some actions
+When you want to add a notification, you can configure some things:
+
+* **Trigger Action**: There you set on what action you want the notification to be issued. For detailed explanations of actions see the list below. If available you see a second dropdown where you can apply the selected action to either ALL of the objects (for example if you want to get notified no matter on which task it happened) or you can just set it to a specific one.
+* **Executed Notification**: There you just simply select the notification you want.
+* **Receiver**: Depending on the type of notification you have to enter different things. If you set an Email notification, you need to enter the Email address you want to use there. If you use a ChatBot you should enter the payload URL there.
 
 ## How to create own notification type
 
