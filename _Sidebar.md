@@ -30,6 +30,6 @@
 
 [Client Manual](https://github.com/s3inlc/hashtopussy/wiki/Client-Manual)
 
-#Troubleshooting
+# Troubleshooting
 
 [Frequent Problems](https://github.com/s3inlc/hashtopussy/wiki/Frequent-Problems)
