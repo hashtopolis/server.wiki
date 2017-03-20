@@ -2,6 +2,8 @@ TODO: write somehwere a bit about the blacklist feature
 
 TODO: write about how to update the agent binary
 
+TODO: write about Small Tasks and CPU-only tasks
+
 ## Get Started
 
 ### Initial Configuration
