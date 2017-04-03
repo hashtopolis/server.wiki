@@ -8,6 +8,7 @@ To set up a Hashtopussy server you will need following components:
 You may want to increase these PHP parameters to accommodate your intended usage.
 
 ```
+sudo nano /etc/php/7.0/apache2/php.ini
 memory_limit = ...
 upload_max_filesize = ...
 post_max_size = ...
@@ -35,6 +36,9 @@ sudo apt install phpmyadmin
 secure the mysql installation:
 
 `mysql_secure_installation`
+
+Create a mySQL User and a Database the user can read and write to by navigating to:
+`http://<serverIP>/myphpadmin`
 
 clone the source code and put it into the www dir:
 
