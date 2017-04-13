@@ -12,7 +12,14 @@ There are two cases which can cause this:
 If you get negative chunk lengths, for example like:
 
 ```
-{"action":"chunk","response":"SUCCESS","status":"OK","chunk":2,"skip":0,"length":-1626332928}
+{
+  "action":"chunk",
+  "response":"SUCCESS",
+  "status":"OK",
+  "chunk":2,
+  "skip":0,
+  "length":-1626332928
+}
 ```
 
 it may be that your server has 32-bit PHP only. Hashtopussy requires to have 64-bit PHP to handle very large numbers. If you want to test your server PHP setup, you can use this small script:
