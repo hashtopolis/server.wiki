@@ -34,6 +34,7 @@ If you want to migrate/upgrade from an old Hashtopus/Hashtopussy installation, s
 
 - [[Notifications]]
 - [[Task creation guidelines]]
+- [[Frequent Problems]]
 
 
 
