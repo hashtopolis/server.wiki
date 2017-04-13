@@ -11,3 +11,5 @@ Important: You need to run all update scripts starting from the old version numb
 ### Available Updates
 
 * v0.2.0-beta to v0.2.0
+* v0.2.0 to v0.3.0
+* v0.3.0 to v0.3.1
