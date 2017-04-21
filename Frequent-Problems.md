@@ -40,9 +40,8 @@ switch(PHP_INT_SIZE) {
 
 ### I get "Fatal Error ! Database connection failed" during the install process
 
-You should not get this error when using Ubuntu (debian).
-
-If you are using another OS make sure the mysql and mcrypt PHP modules are installed and enabled in the php.ini
+Ensure your mysql server is running and listening.
+Ensure the mysql and mcrypt PHP modules are installed and enabled in the php.ini
 
 Example:
 ```
