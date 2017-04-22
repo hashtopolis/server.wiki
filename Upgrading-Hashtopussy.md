@@ -1,6 +1,6 @@
 ## Upgrading Hashtopussy
 
-Backup /inc/load.php and /inc/Encryption.class.php and possibly the /files folder before attempting to update!
+Backup `/inc/load.php` and `/inc/Encryption.class.php` and possibly the `/files` folder before attempting to update!
 ******(you have been warned)******
 
 We do not support upgrading from "Legacy Hashtopussy" If you are running the Bitbucket version of this program you **must** completely re-install.
@@ -22,8 +22,10 @@ We don't care how you do it but, be sure its the newest version.
 
 Restore your load.php, Encryption.class.php, and files dir (if applicable).
 
-````cp ./load.php /var/www/hashtopussy/inc/````
-````cp ./Encryption.class.php /var/www/hashtopussy/inc/````
+```
+cp ./load.php /var/www/hashtopussy/inc/
+cp ./Encryption.class.php /var/www/hashtopussy/inc/
+```
 
 
 ******Load upgrade script(s)******
