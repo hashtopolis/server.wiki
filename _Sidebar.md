@@ -8,6 +8,8 @@
 
 [Setup](https://github.com/s3inlc/hashtopussy/wiki/Installation)
 
+[Upgrading](https://github.com/s3inlc/hashtopussy/wiki/Upgrading-Hashtopussy)
+
 ### Configuration
 
 [Getting Started](https://github.com/s3inlc/hashtopussy/wiki/Getting-Started)
