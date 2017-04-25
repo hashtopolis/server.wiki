@@ -46,6 +46,8 @@ If you are using https you will need to import your cert to the mono environment
 
 ## Mac OS X
 
+You must compile OSX Hashcat binaries yourself!
+
 To run the ```hashtopussy.exe``` on Mac OS X you need to call it with mono: ```mono hashtopussy.exe```.
 There are two ways to install mono:
 
