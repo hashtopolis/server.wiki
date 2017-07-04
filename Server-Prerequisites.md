@@ -28,7 +28,7 @@ Install required software:
 sudo apt update && sudo apt upgrade
 sudo apt install mysql-server
 sudo apt install apache2
-sudo apt install libapache2-mod-php php-mcrypt php-mysql php php-gd
+sudo apt install libapache2-mod-php php-mcrypt php-mysql php php-gd php-pear
 sudo apt install git
 sudo apt install phpmyadmin
 ```
