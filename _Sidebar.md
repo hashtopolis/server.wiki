@@ -18,6 +18,8 @@
 
 [Notifications](https://github.com/s3inlc/hashtopussy/wiki/Notifications)
 
+[Trust or Secret Status](https://github.com/s3inlc/hashtopussy/wiki/Trust-or-Secret-Status)
+
 ### Usage
 
 [Task Creation Guidelines](https://github.com/s3inlc/hashtopussy/wiki/Task-Creation-Guidelines)
