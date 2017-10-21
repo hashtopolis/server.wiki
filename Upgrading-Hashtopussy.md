@@ -9,11 +9,13 @@ We do not support upgrading from "Legacy Hashtopussy". If you are running the Bi
 
 We don't care how you do it - just make sure that it's the newest version.
 
-```git clone https://github.com/s3inlc/hashtopussy.git```
+Options include:
 
-```git pull``` in an existing repository
+1. ```git clone https://github.com/s3inlc/hashtopussy.git```
 
-Download as a zip.
+2. ```git pull``` in an existing repository
+
+3. Download as a zip.
 
 
 ******Once you have an updated git repo, you can replace your current working install with the new version.******
