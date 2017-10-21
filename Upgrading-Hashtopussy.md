@@ -18,7 +18,7 @@ We don't care how you do it but, be sure its the newest version.
 
 ******Once you have an updated git repo you can replace your current working install with the new version.******
 
-```cp /home/<user>/hashtopussy/src/* /var/www/hashtopussy/```
+```cp -prv /home/<user>/hashtopussy/src/* /var/www/hashtopussy/```
 
 Restore your load.php, Encryption.class.php, and files dir (if applicable).
 
