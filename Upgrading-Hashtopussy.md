@@ -30,7 +30,7 @@ cp ./Encryption.class.php /var/www/hashtopussy/inc/
 
 ******Load upgrade script(s)******
 
-```php -f /var/www/hashtopussy/inc/install/updates/update_vX.X.X_vX.X.X.php```
+```php -f /var/www/hashtopussy/install/updates/update_vX.X.X_vX.X.X.php```
 
 
 
