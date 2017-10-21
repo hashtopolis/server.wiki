@@ -11,11 +11,11 @@ We don't care how you do it - just make sure that it's the newest version.
 
 Options include:
 
-1. ```git clone https://github.com/s3inlc/hashtopussy.git```
+* ```git clone https://github.com/s3inlc/hashtopussy.git```
 
-2. ```git pull``` in an existing repository
+* ```git pull``` in an existing repository
 
-3. Download as a zip.
+* Download as a zip.
 
 
 ******Once you have an updated git repo, you can replace your current working install with the new version.******
