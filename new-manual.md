@@ -2,5 +2,8 @@
 
 ## Detailed Explanations
 
-[[Cracker Binaries|detail-crackers]]
-[[Access Groups|detail-access-groups]]
+* [[Cracker Binaries|detail-crackers]]
+* [[Right Groups|detail-right-groups]]
+* [[Groups|detail-groups]]
+* [[Agent Binaries|detail-agent-binaries]]
+* [[Config|detail-config]]
