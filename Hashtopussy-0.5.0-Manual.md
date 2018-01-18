@@ -43,7 +43,7 @@ If you want to migrate/upgrade from an old Hashtopus/Hashtopussy installation, s
 Some very detailed explanations about some parts of Hashtopussy, what the idea behind them was and how they work.
 
 * [[Cracker Binaries|Detailed-Explanation:-Cracker-Binaries]]
-* [[Right Groups|detail-right-groups]]
+* [[Right Groups|Detailed-Explanation:-Right-Groups]]
 * [[Groups|detail-groups]]
 * [[Agent Binaries|detail-agent-binaries]]
 * [[Config|detail-config]]
