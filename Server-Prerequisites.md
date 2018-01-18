@@ -1,6 +1,6 @@
 To set up a Hashtopussy server you will need following components:
 
-- A web server (Apache 2 recommended, but Nginx also possible) TODO: here point to somewhere with an explanation what is special when using nginx. permissions on folders etc.)
+- A web server (Apache 2 recommended, but Nginx also possible, read below for nginx notes)
 - PHP 5.3 or higher (7.0 recommended)
 - php-mcrypt, php-gd modules, pear, php-curl
 - MySQL server 5.x with a database user with all privileges on a database
@@ -50,6 +50,12 @@ sudo cp -r * /var/www/hashtopussy
 sudo chown -R www-data:www-data /var/www/hashtopussy
 ```
 
+Make sure that on apache the "AllowOverride" directive is set to allow usage of .htaccess files. This way all the directories which should be protected from http access will be automatically safe.
+
 cleanup:
 
 `sudo rm -r /var/www/hashtopussy/install`
+
+## Nginx notes
+
+When using Hashtoupssy with nginx you need to set your nginx configuration to block http access to all directories which are protected with a .htaccess file.
