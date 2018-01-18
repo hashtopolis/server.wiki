@@ -1,5 +1,7 @@
 # Hashtopussy Wiki
 
+!! This wiki page will become the home wiki page, once the new version is released.
+
 ## Terminology
 
 In this manual and in Hashtopussy itself, we use several terms. So let's make them clear:
@@ -44,6 +46,6 @@ Some very detailed explanations about some parts of Hashtopussy, what the idea b
 
 * [[Cracker Binaries|Detailed-Explanation:-Cracker-Binaries]]
 * [[Right Groups|Detailed-Explanation:-Right-Groups]]
-* [[Groups|detail-groups]]
+* [[Groups|Detailed-Explanation:-Groups]]
 * [[Agent Binaries|detail-agent-binaries]]
 * [[Config|detail-config]]
