@@ -2,4 +2,4 @@
 
 ## Detailed Explanations
 
-[detail/crackers]
+[detail_crackers]
