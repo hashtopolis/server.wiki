@@ -4,7 +4,7 @@
 
 In this manual and in Hashtopussy itself, we use several terms. So let's make them clear:
 
-- **Agent**: A computer running the Hashtopussy binary and Hashcat doing the cracking itself. 
+- **Agent**: A computer running a Hashtopussy client and Hashcat doing the cracking itself. 
 - **Hashlist**: A list of hashes saved in the database. Hashlist can be TEXT, HCCAPX or BINARY with most hashlists being the first category. 
 - **Task**: A specific attack. Every task has a command line defining how Hashcat will be executed. Files can be assigned to a task (wordlists, rules, ...). 
 - **Supertask**: A grouped number of subtasks. This task itself is not really a task, it just puts all the subtasks together so they can be viewed as one "whole" task.
@@ -39,6 +39,8 @@ If you want to migrate/upgrade from an old Hashtopus/Hashtopussy installation, s
 - [[Frequent Problems]]
 
 ## Detailed Explanations
+
+Some very detailed explanations about some parts of Hashtopussy, what the idea behind them was and how they work.
 
 * [[Cracker Binaries|detail-crackers]]
 * [[Right Groups|detail-right-groups]]
