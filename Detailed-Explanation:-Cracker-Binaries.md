@@ -1,0 +1,1 @@
+When Hashtopussy first was developed, it was only designed to work together with Hashcat to distribute tasks to multiple agents.
