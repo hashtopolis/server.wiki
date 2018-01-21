@@ -1,9 +1,7 @@
-To install Hashtopussy, you can just clone the directory 'src' from the repository to the location of the webserver where you want to have it.
+To install Hashtopussy, you can just clone the directory 'src' from the repository to the location of the webroot set within your web server configuration. 
 
-Please look that you have the correct permissions set on files and folders (TODO: write here which directories and files at least need to have write access)
+Please check that you have the proper permissions set on files and folders within Hashtopussy's webroot (TODO: write here which directories and files at least need to have write access)
 
-After this just open your browser and go to the url where Hashtopussy is located and you should get forwarded to the installation procedure automatically.
+After the above is complete navigate to your Hashtopussy URL with your favorite browser and you should automatically be forwarded to the installation procedure.
 
-When the installation succeeded it's recommended to remove the 'install' directory or at least adjust permissions that it's not accessible anymore.
-
-TODO: this might be written a bit better :)
+When the installation is complete it is recommended to remove the 'install' directory or at least adjust permissions to deny access to this directory.
