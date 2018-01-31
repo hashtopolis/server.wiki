@@ -49,3 +49,7 @@ extension=pdo_mysql.so
 extension=mcrypt.so
 extension=mysqli.so
 ```
+
+### I cannot get MySQL to have column `hash` longer than 1024 chars
+
+TODO
