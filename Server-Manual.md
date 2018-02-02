@@ -4,6 +4,10 @@ TODO: write about how to update the agent binary
 
 TODO: write about Small Tasks and CPU-only tasks
 
+TODO: write about groups
+
+TODO: write about supertasks
+
 ## Get Started
 
 ### Initial Configuration
