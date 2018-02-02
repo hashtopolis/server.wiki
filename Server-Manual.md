@@ -21,7 +21,7 @@ Adjust the configuration variables to your need:
 
 ### Users
 
-One of the largest differences between Hashtopus and Hashtopussy are user accounts. These accounts allow you to set user privileges to specific users.
+User accounts allow you to set user privileges to specific users.
 
 - **View user** (1): This users can only see their own account information and Tasks, this includes Task progress and number of cracks. They cannot see plain text password cracks or any other information.
 - **Read only user** (5): Have the same permissions as lower users (1) plus they can see Hashlists, Superhashlists, Tasks, Chunk Activity and Plain text password cracks.
