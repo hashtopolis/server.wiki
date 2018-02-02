@@ -6,8 +6,6 @@ TODO: write about Small Tasks and CPU-only tasks
 
 TODO: write about groups
 
-TODO: write about supertasks
-
 ## Get Started
 
 ### Initial Configuration
@@ -36,32 +34,24 @@ User accounts allow you to set user privileges to specific users.
 ### Pre-configured Tasks
 
 As you might have noticed, you often apply the same kind of attacks against every hashlist you acquire.
-It would be a waste of time to create tasks every time. That's why Hashtopussy has Pre-configured tasks.
+It would be a waste of time to create tasks every time. That's why Hashtopussy has pre-configured tasks.
 Pre-configured tasks look like normal tasks but they are not directly attached to any hashlist.
-Once you upload a new hashlist, you can select which of the Pre-configured tasks you want to apply to it.
+Once you upload a new hashlist, you can select which of the pre-configured tasks you want to apply to it.
 Hashtopussy will then duplicate those tasks for that specific hashlist and execute them in the defined priority.
 
 ## Features Documentation
 
 ### Server Configuration
 
-Allows you to set configuration values for your server. TODO: Describe some of the configuration values here.
+Allows you to set configuration values for your server.
 You also have a set of DB-cleaning tools in case you get yourself into some inconsistency trouble.
 
-TODO: write something about the new Logging feature here
+Some important events of users and on the API are logged on the system. This log can be viewed by the admin.
 
-### Hashcat Releases
+### Crackers
 
-Hashtopussy employs distribution mechanism to ensure that every agent will have the newest possible Hashcat release.
-This section contains list of defined Hashcat releases. 
-Root directory is simply the name of the Root directory inside the archive. 
-If a release is still used by some agent, you won't be allowed to delete it.
-
-**New Release**
-
-As the name suggests, this is the place to define new Hashcat releases. 
-Every time you open this form, it will be pre-filled by the data of the last release. 
-The URL has to be absolute. All files are separated by a new line.
+Hashtopussy employs distribution mechanism to ensure that every agent will have the correct cracker binary for the associated task.
+You can define cracker types (e.g. Hashcat) and for every type you can add as many version as you like. Make sure to keep the download URLs of the binaries up-to-date in case they change over time. The URL has to be absolute. 
 
 ### Files
 
@@ -92,7 +82,7 @@ Tasks can only be added to a supertask if they are first created as a pre-config
 
 In this form, you can define a new task (it can be pre-configured).
 Every task needs to have a name, it's REALLY a good idea to keep names organized once you have many of them. 
-The command line entered is not the actual final command line, it will be enriched with more parameters which is the reason you can't use them here (as the form informs you). An example of command line would be: 
+The command line entered is not the actual final command line, it will be enriched with more parameters which is the reason you can't use them here (as the form informs you). Also the server config sets a list of blacklisted characters which are not allowed to be used to prevent some command line executions. An example of command line would be: 
 `-a 0 #HL# words.txt`, provided that you would check `words.txt` in the table on the right (read below). 
 Finally, Choose an existing hashlist or a pre-configured task. 
 
@@ -101,7 +91,11 @@ Following are some tweaking parameters:
 The chunk size instructs Hashtopussy, how big chunks should it dispatch to agents, time-wise. 
 This means that more powerful agents will be given larger chunks of key-space compared to less powerful ones, but they should take about the same time. This is achieved by benchmarking the agents prior to giving them chunks. 
 
-Next option is the status timer. This defines, how often should an agent report to the server during task cracking. Also you can select which benchmarking type should be used. Generally it's recommended to use the new 'Speed Test' which is also the default selection. Only in some cases (big salted lists) it's better to use the 'Runtime Benchmark' type.
+Next option is the status timer. This defines, how often should an agent report to the server during task cracking. Also you can select which benchmarking type should be used. Generally it's recommended to use the new 'Speed Test' which is also the default selection if set on the config. Only in some cases (big salted lists) it's better to use the 'Runtime Benchmark' type.
+
+The `Small Task` allows to set that only one agent can be assigned to this task at the same time. This is recommended for tasks which are very small and quickly are finished by a single agent and others don't need to waste time in benchmarking it.
+
+You also can set if a task should only be assigned to cpu only agents for specific reasons.
 
 If you have already uploaded something into Global files, you see another table on the right with every file in the system. If you want to use any of those files for this task, check the box next to the item you wish to use. 
 7-Zip archives when added will show the file extention as ".???" Hashtopussy does not know the name of the file inside of the archive so you must use the file name inside the archive in the task command line. 
@@ -113,6 +107,8 @@ On the top of the page, you see the available Agent applications. There you can 
 
 Once executed, the agent will ask for registration voucher. That's what is the form on the page for. You can generate as many vouchers as you want. These vouchers are one-time tickets to allow agent registration. Once the registration is successful, the agent will receive a connection token and will never ask for a password unless you delete that token or delete the agent from the administration panel.
 
+Note: on the config page it can be set that vouchers can be used multiple times and don't get automatically deleted.
+
 ### Agents
 
 Assuming you have your agents registered, you will see them in this list along with lots of useful information:
@@ -121,15 +117,12 @@ Assuming you have your agents registered, you will see them in this list along w
 - **Machine Name** This is the actual machine name.
 - **Owner** User name of the agent owner.
 - **OS** A little icon identifying Windows from Linux.
-- **GPUs** A shortened list of detected GPU cards. Hover mouse for full text.
-- **Hashcat** If not empty, tells you what release of hashcat the agent has downloaded.
+- **Devices** A shortened list of detected GPU cards. Hover mouse for full text.
 - **Last activity** Tells you what, when and from what IP has the agent done last.
-- **Assignment** Shows you and lets you change agent's current assignment.
 
 Important thing is that agent ID and Name are click-able, which will get you to agent detail page. 
 On this page, you can see all of the information from before plus some more.
 
-- **GPU Platform** Set GPU platform (Nvidia, AMD) as well as CPU only agents. 
 - **Extra Parameters** Agent Specific command line options (--force, --workload-profile or --gpu-temp-disable) 
 - **Trust** only trusted agents will be allowed to crack tasks with secret hashlist or files 
 - **Error ignoring** the agent will not be deactivated if an error occurs.
@@ -149,7 +142,7 @@ Hashlist format specifies whether the hashlist is a text file with many hashes, 
 
 Below you have an option to select where to get the hashes from. You are already familiar with Upload, Import and URL download from Global files section. The only remaining is the Paste, which will simply show text box allowing you to copy-paste hashes in there. 
 
-Please note that creating text-based hashlists takes some time. For multi-million hashes, that will go into minutes and that's on well configured MySQL server and sorted list. If you miss-configure your MySQL server and don't sort your hashlist (that's really a MUST), you might as well end up waiting several hours. This is a MySQL limitation and there is really nothing we can do about it, unless optimizing as good as possible. 
+Please note that creating text-based hashlists takes some time. For multi-million hashes, that will go into minutes and that's on well configured MySQL server and sorted list. If you mis-configure your MySQL server, you might as well end up waiting several hours. This is a MySQL limitation and there is really nothing we can do about it, unless optimizing as good as possible. 
 
 ### New Superhashlist
 
