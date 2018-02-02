@@ -58,4 +58,4 @@ cleanup:
 
 ## Nginx notes
 
-When using Hashtoupssy with nginx you need to set your nginx configuration to block http access to all directories which are protected with a .htaccess file.
+When using Hashtopussy with nginx you need to set your nginx configuration to block http access to all directories which are protected with a .htaccess file.
