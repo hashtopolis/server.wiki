@@ -1,11 +1,3 @@
-TODO: write somehwere a bit about the blacklist feature
-
-TODO: write about how to update the agent binary
-
-TODO: write about Small Tasks and CPU-only tasks
-
-TODO: write about groups
-
 ## Get Started
 
 ### Initial Configuration
@@ -202,3 +194,10 @@ A good place to monitor overall cracking activity.
 Hashcat gets constantly developed and often new hashtypes get added. To be flexible Hashtopussy provides the possibility for the server admin to add new Hashcat algorithms. Even if you use a customized Hashcat with some special algorithm. To add a new type you just need to add the -m number of Hashcat and the name of it.
 
 Salted says if a hash of this algorithm has a separate hash value (e.g. vBulletin), but this does not include algorithms which have the salt included in the full hash (e.g. bcrypt). This is a feature to help that when this algorithm is selected on hashlist import, the salted checkbox gets ticked automatically.
+
+### Groups
+
+Every user and agent can be assigned to one or more groups which denote to which tasks and hashlists he should have access to.
+The server admin easily can add existing users and agents to groups on the group page. All created users and registered agents automatically get assigned to the default group on creation. 
+
+When a new hashlist is created, the creator can select from the groups he is member of, to which the hashlist should belong. All tasks which are created on this hashlist then are also member of this group. Only agents which are member of the according group will get such tasks assigned and are allowed to work on it.
