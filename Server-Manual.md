@@ -31,8 +31,8 @@ User accounts allow you to set user privileges to specific users.
 
 ### Pre-configured Tasks
 
-As you might have noticed, you often apply the same kind of attacks against every hashlist you acquire .
-It would be a waste of time to create tasks every time. That's why Hashtopussy has Pre-configured tasks 
+As you might have noticed, you often apply the same kind of attacks against every hashlist you acquire.
+It would be a waste of time to create tasks every time. That's why Hashtopussy has Pre-configured tasks.
 Pre-configured tasks look like normal tasks but they are not directly attached to any hashlist.
 Once you upload a new hashlist, you can select which of the Pre-configured tasks you want to apply to it.
 Hashtopussy will then duplicate those tasks for that specific hashlist and execute them in the defined priority.
