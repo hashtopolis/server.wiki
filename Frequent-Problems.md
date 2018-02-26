@@ -50,6 +50,13 @@ extension=mcrypt.so
 extension=mysqli.so
 ```
 
+### Hashes containing colons are not handled correctly
+
+Hashes like for example NetNTLMv2 contain multiple colons inside the hash. In this case it should not get separated into hash/salt as this would make it impossible to crack and successfully submit back to the server.
+In this case you need to set a different separator than the colon when creating the hashlist, by setting the salt separator (to something which does not appear in the hash itself). 
+
+For further details, read [this issue](https://github.com/s3inlc/hashtopussy/issues/323)
+
 ### I cannot increase max hash length over 1024 chars
 
-TODO
+On the server config the max hash/plain length can be extended. Depending on your MySQL configuration the server does not allow you to go over 1024 chars. To avoid this you need to take care about the InnoDB key length configuration, but the exact required configuration is unknown yet.
