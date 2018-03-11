@@ -16,7 +16,7 @@ Depending on which OS you want to run the client you need various prerequisites.
 
 ### Video Tutorial (Thanks to winxp5421)
 
-[Hashtopussy Client Install video](https://youtu.be/ZYlbfxzqbSU)
+[Hashtopolis Client Install video](https://youtu.be/ZYlbfxzqbSU)
 
 ### Installation procedure
 
@@ -54,7 +54,7 @@ If you are using https you will need to import your cert to the mono environment
 
 You must compile OSX Hashcat binaries yourself!
 
-To run the ```hashtopussy.exe``` on Mac OS X you need to call it with mono: ```mono hashtopussy.exe```.
+To run the ```hashtopolis.exe``` on Mac OS X you need to call it with mono: ```mono hashtopolis.exe```.
 There are two ways to install mono:
 
 Use Brew: ```brew install mono```
