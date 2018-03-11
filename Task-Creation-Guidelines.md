@@ -1,13 +1,13 @@
-#General
+# General
 
-Task generation is one of the most difficult parts of hashtopussy and can make the difference between a smooth experience and a terrible one. This section will be the "best practices" that you should follow. The formatting used here is not a requirement but if you are having issues with a particular task try changing it to the format found here. **Remember some OS's are case sensitive** even if you don't have a Unix machine now you may in the future.
+Task generation is one of the most difficult parts of Hashtopolis and can make the difference between a smooth experience and a terrible one. This section will be the "best practices" that you should follow. The formatting used here is not a requirement but if you are having issues with a particular task try changing it to the format found here. **Remember some OS's are case sensitive** even if you don't have a Unix machine now you may in the future.
 
 **NEVER use client specific parameters in your tasks**:
 `--gpu-temp-disable``--gpu-temp-retain``--opencl-devices` should be placed into client the client specific "Extra parameters" field. This can be configured in `agents.php` then click on agent name
 
 # Attack modes
 
-Below is the correct format you should be using when entering tasks into hashtopussy.
+Below is the correct format you should be using when entering tasks into Hashtopolis.
 
 ### Straight
 
