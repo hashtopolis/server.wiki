@@ -1,8 +1,8 @@
 ## How notifications work
 
-Hashtopussy has the ability to send notifications. So if you want to know when a hash is cracked, or if a new task is created, etc. Hashtopussy notifies you and you're up to date! Notifications are accessible in the`My Account -> Notifications` menu. These will be your personal notifications, other users cannot see what notifications you have configured.
+Hashtopolis has the ability to send notifications. So if you want to know when a hash is cracked, or if a new task is created, etc. Hashtopolis notifies you and you're up to date! Notifications are accessible in the`My Account -> Notifications` menu. These will be your personal notifications, other users cannot see what notifications you have configured.
 
-Hashtopussy currently includes the following notification types:
+Hashtopolis currently includes the following notification types:
 
 * **Email**: Just a simple text notification sent to a specified email.
 * **ChatBot**: Notification which will be sent via curl to a chat program like Slack or Mattermost. (Tested on Mattermost)
