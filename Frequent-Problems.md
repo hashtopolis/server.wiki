@@ -22,7 +22,7 @@ If you get negative chunk lengths, for example like:
 }
 ```
 
-it may be that your server has 32-bit PHP only. Hashtopussy requires to have 64-bit PHP to handle very large numbers. If you want to test your server PHP setup, you can use this small script:
+it may be that your server has 32-bit PHP only. Hashtopolis requires to have 64-bit PHP to handle very large numbers. If you want to test your server PHP setup, you can use this small script:
 
 ```
 <?php
