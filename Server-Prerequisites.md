@@ -1,4 +1,4 @@
-To set up a Hashtopussy server you will need following components:
+To set up a Hashtopolis server you will need following components:
 
 - A web server (Apache 2 recommended, but Nginx also possible, read below for nginx notes)
 - 64-bit PHP 5.3 or higher (7.0 recommended)
@@ -18,7 +18,7 @@ post_max_size = ...
 
 ### Video Tutorial (Thanks to winxp5421)
 
-[Hashtopussy Install video](https://youtu.be/u1ZDQLFV0Bo)
+[Hashtopolis Install video](https://youtu.be/u1ZDQLFV0Bo)
 
 ### Installation procedure
 
@@ -43,19 +43,19 @@ Create a mySQL User and a Database the user can read and write to by navigating 
 clone the source code and put it into the www dir:
 
 ```
-git clone https://github.com/s3inlc/hashtopussy.git
-cd hashtopussy/src
-sudo mkdir /var/www/hashtopussy
-sudo cp -r * /var/www/hashtopussy
-sudo chown -R www-data:www-data /var/www/hashtopussy
+git clone https://github.com/s3inlc/hashtopolis.git
+cd hashtopolis/src
+sudo mkdir /var/www/hashtopolis
+sudo cp -r * /var/www/hashtopolis
+sudo chown -R www-data:www-data /var/www/hashtopolis
 ```
 
 Make sure that on Apache the "AllowOverride" directive is set to allow usage of .htaccess files. This way all the directories which should be protected from HTTP access will be automatically safe.
 
 cleanup:
 
-`sudo rm -r /var/www/hashtopussy/install`
+`sudo rm -r /var/www/hashtopolis/install`
 
 ## Nginx notes
 
-When using Hashtopussy with nginx you need to set your nginx configuration to block http access to all directories which are protected with a .htaccess file.
+When using Hashtopolis with nginx you need to set your nginx configuration to block http access to all directories which are protected with a .htaccess file.
