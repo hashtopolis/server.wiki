@@ -1,7 +1,5 @@
 # Hashtopolis Wiki
 
-!! This wiki page will become the home wiki page, once the new version is released.
-
 ## Terminology
 
 In this manual and in Hashtopolis itself, we use several terms. So let's make them clear:
