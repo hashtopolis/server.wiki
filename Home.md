@@ -1,12 +1,12 @@
-# Hashtopussy Wiki
+# Hashtopolis Wiki
 
 !! This wiki page will become the home wiki page, once the new version is released.
 
 ## Terminology
 
-In this manual and in Hashtopussy itself, we use several terms. So let's make them clear:
+In this manual and in Hashtopolis itself, we use several terms. So let's make them clear:
 
-- **Agent**: A computer running a Hashtopussy client and Hashcat doing the cracking itself. 
+- **Agent**: A computer running a Hashtopolis client and Hashcat doing the cracking itself. 
 - **Hashlist**: A list of hashes saved in the database. Hashlist can be TEXT, HCCAPX or BINARY with most hashlists being the first category. 
 - **Task**: A specific attack. Every task has a command line defining how Hashcat will be executed. Files can be assigned to a task (wordlists, rules, ...). 
 - **Supertask**: A grouped number of subtasks. This task itself is not really a task, it just puts all the subtasks together so they can be viewed as one "whole" task.
@@ -22,7 +22,7 @@ In this manual and in Hashtopussy itself, we use several terms. So let's make th
 - [[Server-Prerequisites]]
 - [[Installation]]
 
-If you want to migrate/upgrade from an old Hashtopus/Hashtopussy installation, see here: [[Migration/Update]]
+If you want to migrate/upgrade from an old Hashtopolis installation, see here: [[Migration/Update]]
 
 ### Client
 
@@ -43,7 +43,7 @@ If you want to migrate/upgrade from an old Hashtopus/Hashtopussy installation, s
 
 ## Detailed Explanations
 
-Some very detailed explanations about some parts of Hashtopussy, what the idea behind them was and how they work.
+Some very detailed explanations about some parts of Hashtopolis , what the idea behind them was and how they work.
 
 * [[Cracker Binaries|Detailed-Explanation:-Cracker-Binaries]]
 * [[Right Groups|Detailed-Explanation:-Right-Groups]]
