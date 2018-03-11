@@ -1,4 +1,4 @@
-Right Groups allow to specify user types to distinguish between different user classes which are allowed certain actions. By default there are 5 right groups set on Hashtopussy:
+Right Groups allow to specify user types to distinguish between different user classes which are allowed certain actions. By default there are 5 right groups set on Hashtopolis:
 
 * Administrator
 * Superuser
@@ -10,7 +10,7 @@ Each user is assigned to exactly one of these right group. Only the administrato
 
 ## Administrator
 
-An administrator user can do everything on the server. The first admin user is normally the one, which was used to setup Hashtopussy. The administrator can add new users, edit them, set new passwords and disable user accounts. Also he can change the right groups of users excluding himself.
+An administrator user can do everything on the server. The first admin user is normally the one, which was used to setup Hashtopolis. The administrator can add new users, edit them, set new passwords and disable user accounts. Also he can change the right groups of users excluding himself.
 The administrator user also is responsible for all the configuration details which can be set on the config page.
 
 ## Superuser
