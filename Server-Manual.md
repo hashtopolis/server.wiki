@@ -26,10 +26,10 @@ User accounts allow you to set user privileges to specific users.
 ### Pre-configured Tasks
 
 As you might have noticed, you often apply the same kind of attacks against every hashlist you acquire.
-It would be a waste of time to create tasks every time. That's why Hashtopussy has pre-configured tasks.
+It would be a waste of time to create tasks every time. That's why Hashtopolis has pre-configured tasks.
 Pre-configured tasks look like normal tasks but they are not directly attached to any hashlist.
 Once you upload a new hashlist, you can select which of the pre-configured tasks you want to apply to it.
-Hashtopussy will then duplicate those tasks for that specific hashlist and execute them in the defined priority.
+Hashtopolis will then duplicate those tasks for that specific hashlist and execute them in the defined priority.
 
 ## Features Documentation
 
@@ -42,7 +42,7 @@ Some important events of users and on the API are logged on the system. This log
 
 ### Crackers
 
-Hashtopussy employs distribution mechanism to ensure that every agent will have the correct cracker binary for the associated task.
+Hashtopolis employs distribution mechanism to ensure that every agent will have the correct cracker binary for the associated task.
 You can define cracker types (e.g. Hashcat) and for every type you can add as many version as you like. Make sure to keep the download URLs of the binaries up-to-date in case they change over time. The URL has to be absolute. 
 
 ### Files
@@ -62,11 +62,11 @@ For a better management the rules and wordlist files are separated. This makes i
 
 ### Pre-conf Tasks
 
-There are three types of tasks in Hashtopussy. Tasks, Supertasks, and Pre-configured Tasks. They are actually the same thing with one difference: 
+There are three types of tasks in Hashtopolis. Tasks, Supertasks, and Pre-configured Tasks. They are actually the same thing with one difference: 
 While regular tasks NEED to be assigned to a specific hashlist, pre-configured and supertasks do not. Pre-conf task and supertasks can't have any agents assigned or any chunks dispatched. 
 Unlike regular tasks, pre-configured and super tasks can be defined without having any actual hashes in the system. 
 
-Once defined, you will be allowed to apply these tasks to every hashlist you upload to Hashtopussy. SuperTasks are groups of pre-conf tasks lets say for example you have 10 pre-conf tasks each brute forcing 1,2,3..10 digits respectively if you have these tasks grouped together in a supertask all 10 tasks can be deployed with a single click. 
+Once defined, you will be allowed to apply these tasks to every hashlist you upload to Hashtopolis. SuperTasks are groups of pre-conf tasks lets say for example you have 10 pre-conf tasks each brute forcing 1,2,3..10 digits respectively if you have these tasks grouped together in a supertask all 10 tasks can be deployed with a single click. 
 
 Tasks can only be added to a supertask if they are first created as a pre-configured task.
 
@@ -80,7 +80,7 @@ Finally, Choose an existing hashlist or a pre-configured task.
 
 Following are some tweaking parameters: 
 
-The chunk size instructs Hashtopussy, how big chunks should it dispatch to agents, time-wise. 
+The chunk size instructs Hashtopolis, how big chunks should it dispatch to agents, time-wise. 
 This means that more powerful agents will be given larger chunks of key-space compared to less powerful ones, but they should take about the same time. This is achieved by benchmarking the agents prior to giving them chunks. 
 
 Next option is the status timer. This defines, how often should an agent report to the server during task cracking. Also you can select which benchmarking type should be used. Generally it's recommended to use the new 'Speed Test' which is also the default selection if set on the config. Only in some cases (big salted lists) it's better to use the 'Runtime Benchmark' type.
@@ -90,7 +90,7 @@ The `Small Task` allows to set that only one agent can be assigned to this task 
 You also can set if a task should only be assigned to cpu only agents for specific reasons.
 
 If you have already uploaded something into Global files, you see another table on the right with every file in the system. If you want to use any of those files for this task, check the box next to the item you wish to use. 
-7-Zip archives when added will show the file extention as ".???" Hashtopussy does not know the name of the file inside of the archive so you must use the file name inside the archive in the task command line. 
+7-Zip archives when added will show the file extention as ".???" Hashtopolis does not know the name of the file inside of the archive so you must use the file name inside the archive in the task command line. 
 Example: `Wordlist.7z` contains the file `Wordlist.txt` the command line will need to be manualy changed from `Wordlist.???` to `Wordlist.txt`
 
 ### New Agent
@@ -121,7 +121,7 @@ On this page, you can see all of the information from before plus some more.
 
 ### Hashlists
 
-A hashlist, as the name suggests, is a list of hashes, even if there should be only one hash in it. In this table you can see all your hashlists, along with information how many hashes there are and how many of them are cracked. You can also see the hash type and you have some options like deleting the hashlist or importing/exporting pre-cracked hashes. These option allows easy synchronizing between multiple Hashtopussy instances or even between off-line Hashcat instances and Hashtopussy. 
+A hashlist, as the name suggests, is a list of hashes, even if there should be only one hash in it. In this table you can see all your hashlists, along with information how many hashes there are and how many of them are cracked. You can also see the hash type and you have some options like deleting the hashlist or importing/exporting pre-cracked hashes. These option allows easy synchronizing between multiple Hashtopussy instances or even between off-line Hashcat instances and Hashtopolis. 
 
 Be sure to set correct field separator in Server configuration. The hashlist name and ID are clickable and will get you to hashlist detail page. In there, you can see info on the Hashlist list and current tasks cracking against this hashlist. Clicking on most of the hash counts will take you to view the actual hashes there. Enabling Secret option will allow only trusted agents to crack the hashlist. The option 'Generate wordlist' will take all already cracked hashes, strip the $HEX[] format and save the file as a .txt in your Global files. 
 
@@ -191,7 +191,7 @@ A good place to monitor overall cracking activity.
 
 ### Hashtypes
 
-Hashcat gets constantly developed and often new hashtypes get added. To be flexible Hashtopussy provides the possibility for the server admin to add new Hashcat algorithms. Even if you use a customized Hashcat with some special algorithm. To add a new type you just need to add the -m number of Hashcat and the name of it.
+Hashcat gets constantly developed and often new hashtypes get added. To be flexible Hashtopolis provides the possibility for the server admin to add new Hashcat algorithms. Even if you use a customized Hashcat with some special algorithm. To add a new type you just need to add the -m number of Hashcat and the name of it.
 
 Salted says if a hash of this algorithm has a separate hash value (e.g. vBulletin), but this does not include algorithms which have the salt included in the full hash (e.g. bcrypt). This is a feature to help that when this algorithm is selected on hashlist import, the salted checkbox gets ticked automatically.
 
