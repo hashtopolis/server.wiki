@@ -1,39 +1,39 @@
-[Home](https://github.com/s3inlc/hashtopussy/wiki)
+[Home](https://github.com/s3inlc/hashtopolis/wiki)
 
 # Server
 ### Installation
-[Prerequisites](https://github.com/s3inlc/hashtopussy/wiki/Server-Prerequisites)
+[Prerequisites](https://github.com/s3inlc/hashtopolis/wiki/Server-Prerequisites)
 
-[Migration Update](https://github.com/s3inlc/hashtopussy/wiki/Migration-Update)
+[Migration Update](https://github.com/s3inlc/hashtopolis/wiki/Migration-Update)
 
-[Setup](https://github.com/s3inlc/hashtopussy/wiki/Installation)
+[Setup](https://github.com/s3inlc/hashtopolis/wiki/Installation)
 
-[Upgrading](https://github.com/s3inlc/hashtopussy/wiki/Upgrading-Hashtopussy)
+[Upgrading](https://github.com/s3inlc/hashtopolis/wiki/Upgrading-Hashtopolis)
 
 ### Configuration
 
-[Getting Started](https://github.com/s3inlc/hashtopussy/wiki/Getting-Started)
+[Getting Started](https://github.com/s3inlc/hashtopolis/wiki/Getting-Started)
 
-[Server Manual](https://github.com/s3inlc/hashtopussy/wiki/Server-Manual)
+[Server Manual](https://github.com/s3inlc/hashtopolis/wiki/Server-Manual)
 
-[Notifications](https://github.com/s3inlc/hashtopussy/wiki/Notifications)
+[Notifications](https://github.com/s3inlc/hashtopolis/wiki/Notifications)
 
-[Trust or Secret Status](https://github.com/s3inlc/hashtopussy/wiki/Trust-or-Secret-Status)
+[Trust or Secret Status](https://github.com/s3inlc/hashtopolis/wiki/Trust-or-Secret-Status)
 
 ### Usage
 
-[Task Creation Guidelines](https://github.com/s3inlc/hashtopussy/wiki/Task-Creation-Guidelines)
+[Task Creation Guidelines](https://github.com/s3inlc/hashtopolis/wiki/Task-Creation-Guidelines)
 
-[Registration](https://github.com/s3inlc/hashtopussy/wiki/Registration)
+[Registration](https://github.com/s3inlc/hashtopolis/wiki/Registration)
 
 
 
 # Client
 
-[Client Prerequisites](https://github.com/s3inlc/hashtopussy/wiki/Client-Prerequisites)
+[Client Prerequisites](https://github.com/s3inlc/hashtopolis/wiki/Client-Prerequisites)
 
-[Client Manual](https://github.com/s3inlc/hashtopussy/wiki/Client-Manual)
+[Client Manual](https://github.com/s3inlc/hashtopolis/wiki/Client-Manual)
 
 # Troubleshooting
 
-[Frequent Problems](https://github.com/s3inlc/hashtopussy/wiki/Frequent-Problems)
+[Frequent Problems](https://github.com/s3inlc/hashtopolis/wiki/Frequent-Problems)
