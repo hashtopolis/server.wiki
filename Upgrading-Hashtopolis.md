@@ -1,17 +1,17 @@
-## Upgrading Hashtopussy
+## Upgrading Hashtopolis
 
 Back up `/inc/Encryption.class.php` and possibly the `/files` folder before attempting to update!
 ******(you have been warned)******
 
-We do not support upgrading from "Legacy Hashtopussy". If you are running the Bitbucket version of this program, you **must** completely re-install.
+We do not support upgrading from "Legacy Hashtopolis". If you are running the Bitbucket version of this program, you **must** completely re-install.
 
-******Grab an updated copy of Hashtopussy:******
+******Grab an updated copy of Hashtopolis:******
 
 We don't care how you do it - just make sure that it's the newest version.
 
 Options include:
 
-* ```git clone https://github.com/s3inlc/hashtopussy.git```
+* ```git clone https://github.com/s3inlc/hashtopolis.git```
 
 * ```git pull``` in an existing repository
 
@@ -20,18 +20,18 @@ Options include:
 
 ******Once you have an updated git repo, you can replace your current working install with the new version.******
 
-```cp -prv /home/<user>/hashtopussy/src/* /var/www/hashtopussy/```
+```cp -prv /home/<user>/hashtopolis/src/* /var/www/hashtopolis/```
 
 Restore your load.php, Encryption.class.php, and files dir (if applicable).
 
 ```
-cp ./Encryption.class.php /var/www/hashtopussy/inc/
+cp ./Encryption.class.php /var/www/hashtopolis/inc/
 ```
 
 
 ******Load upgrade script(s)******
 
-```php -f /var/www/hashtopussy/install/updates/update_vX.X.X_vX.X.X.php```
+```php -f /var/www/hashtopolis/install/updates/update_vX.X.X_vX.X.X.php```
 
 
 
