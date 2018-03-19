@@ -60,3 +60,7 @@ For further details, read [this issue](https://github.com/s3inlc/hashtopussy/iss
 ### I cannot increase max hash length over 1024 chars
 
 On the server config the max hash/plain length can be extended. Depending on your MySQL configuration the server does not allow you to go over 1024 chars. To avoid this you need to take care about the InnoDB key length configuration, but the exact required configuration is unknown yet.
+
+### hashcat64.osx is not found
+
+Hashcat.net only offers directly downloadable binaries for Windows and Linux. If you want to use it for OS X you need to download the sources, build it with make, call the built file `hashcat64.osx` and add it to the hashcat 7z archive. This archive should then be hosted somewhere for the clients to download and this url must be configured for the cracker binary.
