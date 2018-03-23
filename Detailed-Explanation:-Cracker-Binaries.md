@@ -1,7 +1,7 @@
-When Hashtopolis first was developed, it was only designed to work together with Hashcat to distribute tasks to multiple agents. In later development there was the wish to have the possibility to also be able to run it with other cracker software. For example if someone wants to distribute cracking with a very specific implemented algorithm.
+When Hashtopolis was first developed it was designed to distribute tasks to multiple hashcat agent machines. As the Hashtopolis project progressed we wanted to support more than just hashcat. For example, if someone wants to distribute a specific algorithm using custom cracking software.
 
-Since version 0.5.0 now supports multiple cracker binaries which can be used in parallel on different tasks. So for every task you can select which binary should be used and the client cares about downloading this binary and use it for this task.
+Version 0.5.0 now supports multiple cracker binaries which can be used in parallel on different tasks. So for each task, you can select a binary that should be used. The client downloads the specified binary to complete the task.
 
-Beside the above mentioned requirement to have multiple binaries, it also offers to specify the exact version of the cracker binary to use. This means you can specify the exact version to run and to use the version which gives the best speed for the according hash type.
+You are also able to store multiple versions of a binary. This means you can specify the exact version of a binary allowing you to run the version that gives the best performance for the hash type you are running.
 
-The only thing you have to make sure, is that the cracker binary version you want to use is compatible with the agent binary (e.g. the agent binary is aware about version specific flags/settings). For this, please consult the agent repository and check the readme for the specific agent binary.
+You must make sure, that the cracker binary version you want to use is compatible with the Hashtopolis agent binary (e.g. the agent binary is version aware by using specific flags/settings). Please consult the Hashtopolis agent repository README for more information on versioning.
