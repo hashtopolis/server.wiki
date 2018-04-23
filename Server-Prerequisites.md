@@ -1,7 +1,7 @@
 To set up a Hashtopolis server you will need following components:
 
 - A web server (Apache 2 recommended, but Nginx also possible, read below for nginx notes)
-- 64-bit PHP 5.5 or higher (7.0 recommended)
+- 64-bit PHP 5.6 or higher (7.0 recommended)
 - php-mcrypt, php-gd modules, pear, php-curl
 - MySQL server 5.x with a database user with all privileges on a database
 
