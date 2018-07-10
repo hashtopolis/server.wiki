@@ -1,6 +1,6 @@
 ## Upgrading Hashtopolis
 
-Back up `/inc/Encryption.class.php` and possibly the `/files` folder before attempting to update!
+Back up `/inc/Encryption.class.php`, `/inc/load.php` and possibly the `/files` folder before attempting to update!
 ******(you have been warned)******
 
 We do not support upgrading from "Legacy Hashtopolis". If you are running the Bitbucket version of this program, you **must** completely re-install.
