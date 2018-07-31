@@ -42,7 +42,7 @@ Example:`-a7 #HL# -1 Custom.hcchar ?1?1?1?1 Wordlist.txt`
 Be mindful of the ordering of wordlist and mask. hashcat requires the ordering to match the mode you are running.
 Please see Brute-force section for Custom.hcchar explanation. 
 
-### PRINCE
+## PRINCE
 
 Starting with version 0.7.0 Hashtopolis allows creating tasks with PRINCE (https://github.com/hashcat/princeprocessor). In the task creation you can select that it is a prince task. This means that the attack command you enter will be passed to prince instead of hashcat. So you are only allowed to enter prince specific parameters (mostly you only need to provide the dictionary you would like to use).
 There are some special behaviors when using a prince task, e.g. it's often not possible to show a keyspace on the webpage, therefore there is no progress image and also no overall progress. It just runs as long as you let it.
