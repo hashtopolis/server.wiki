@@ -68,3 +68,7 @@ Hashcat.net only offers directly downloadable binaries for Windows and Linux. If
 ### Benchmark result is 0
 
 If the agent sends always benchmark result 0 back to the server, check what the output of the same Hashcat command is. It's possible that Hashcat for some reasons does not update the progress count very often and therefore the progress is still stuck at 0 even after running 30 seconds (Hashcat does make progress, but it jumps in larger steps sometimes)
+
+### I cannot log in after installation and I'm using WAMP
+
+WAMP does aggressively cache everything, even php files which change during the installation of Hashtopolis. To be able to run with WAMP you need to turn of this caching feature by setting `opcache.enable=0` in the php.ini file.
