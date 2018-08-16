@@ -33,6 +33,12 @@ If you want to migrate/upgrade from an old Hashtopolis installation, see here: [
 - [Server](Server-Manual)
 - [Client](Client-Manual)
 
+## Documentations
+
+- [Server API](https://github.com/s3inlc/hashtopolis/blob/master/doc/protocol.pdf)
+- [User API](https://github.com/s3inlc/hashtopolis/blob/master/doc/user-api/user-api.pdf)
+- [Changelog](https://github.com/s3inlc/hashtopolis/blob/master/doc/changelog.md)
+
 ### Some specific topics or general help
 
 - [[Notifications]]
