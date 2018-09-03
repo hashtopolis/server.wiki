@@ -1,4 +1,4 @@
-When you start with a clean Hashtopussy install there are some steps which you need to start with to make it running without problems.
+When you start with a clean Hashtopolis install there are some steps which you need to start with to make it running without problems.
 
 - **Configure Hashcat** You need to add a Hashcat Release as Cracker which will then be automatically downloaded and used by the agents.
 - **Configure Server** Check if the configurations at ```Config -> Server``` applies to your needs.
