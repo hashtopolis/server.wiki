@@ -1,10 +1,10 @@
 # Python Client
 
-Usage and requirements of the python client can be found [here](https://github.com/s3inlc/hashtopussy-agent/tree/master/python)
+Usage and requirements of the python client can be found [here](https://github.com/s3inlc/hashtopolis-agent/tree/master/python)
 
 # C# Client
 
-Depending on which OS you want to run the client you need various prerequisites. Please make sure that you already installed the correct GPU drivers (if you have any GPU) or OpenCL drivers. We recommend that you make sure that Hashcat is running correctly, before trying to run it in an Hashtopussy Client. 
+Depending on which OS you want to run the client you need various prerequisites. Please make sure that you already installed the correct GPU drivers (if you have any GPU) or OpenCL drivers. We recommend that you make sure that Hashcat is running correctly, before trying to run it in an Hashtopolis Client. 
 
 ## Windows
 
