@@ -26,7 +26,7 @@
 
 [Registration](https://github.com/s3inlc/hashtopolis/wiki/Registration)
 
-
+[Reports](https://github.com/s3inlc/hashtopolis/wiki/Reports)
 
 # Client
 
