@@ -14,6 +14,12 @@ upload_max_filesize = ...
 post_max_size = ...
 ```
 
+In order to leverage the usage of TCP sessions in the python client, the timeout of the server needs to be set to something higher than your status update time (5s by default) (in Apache2 the timeout is 5s by default). For Apache2 you need to add/modify following setting:
+
+```
+KeepAliveTimeout 10
+```
+
 ## Ubuntu 16.10 Install with Apache2
 
 ### Video Tutorial (Thanks to winxp5421)
