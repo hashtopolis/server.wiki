@@ -24,6 +24,8 @@ If you want to migrate/upgrade from an old Hashtopolis installation, see here: [
 
 ### Client
 
+**Note:** Currently it is not recommended to use the C# client because it's not fully up-to-date with the newest features on the server.
+
 - [[Client-Prerequisites]]
 - [[Registration]]
 
