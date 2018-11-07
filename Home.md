@@ -54,5 +54,6 @@ Some very detailed explanations about some parts of Hashtopolis , what the idea 
 * [[Cracker Binaries|Detailed-Explanation:-Cracker-Binaries]]
 * [[Right Groups|Detailed-Explanation:-Right-Groups]]
 * [[Groups|Detailed-Explanation:-Groups]]
+* [[Hashcat Brain|Detailed-Explanation:-Hashcat-Brain]]
 * [[Agent Binaries|detail-agent-binaries]]
 * [[Config|detail-config]]
