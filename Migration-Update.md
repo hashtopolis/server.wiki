@@ -1,8 +1,15 @@
-The migration from Hashtopus is not a straight forward process. There were a lot of changes on the DB structure and a lot of new features got added.
+# Upgrading Hashtopolis
 
-We recommend that you set up a completely new instance of Hashtopolis and then migrate wordlists manually from your previous install.
+## Upgrading from 0.10.0 or newer
 
-## Upgrade
+With version 0.10.0 an automatic upgrade procedure was introduced. There are two ways of upgrading:
+- If you have the source on the web server still running as a git repository, you can simply retrieve the updates with git pull (or checkout if you need to switch a branch).
+- If you used the bundled zip to deploy Hashtopolis, you can just download the newer bundled version and copy all the files to the existing directory. As there are not any changes during the installation to files which are in the bundle (e.g. conf.php), you can simply overwrite all the existing source files.
+
+After updated the source you can simply load the normal Hashtopolis page and it will automatically determine which upgrades on the database need to be executed and will notify you about the upgrade.
+NOTE: If you didn't use either a direct git repository which is still intact or the bundled version, you have to run the upgrade scripts still manually as it was for older versions.
+
+## Upgrading from 0.9.0 or older
 
 Starting from version 0.2.0-beta we provide upgrade scripts (located in the install/updates/ folder) so later you can easily upgrade your Hashtopolis installation by just pulling updates from the repository and then run the provided upgrade scripts to apply changes in the DB structure or content.
 
@@ -19,3 +26,4 @@ Important: You need to run all update scripts starting from the old version numb
 * v0.5.x to v0.6.0
 * v0.6.0 to v0.7.0
 * v0.7.x to v0.8.0
+* v0.8.0 to v0.9.0
