@@ -7,6 +7,7 @@ With version 0.10.0 an automatic upgrade procedure was introduced. There are two
 - If you used the bundled zip to deploy Hashtopolis, you can just download the newer bundled version and copy all the files to the existing directory. As there are not any changes during the installation to files which are in the bundle (e.g. conf.php), you can simply overwrite all the existing source files.
 
 After updated the source you can simply load the normal Hashtopolis page and it will automatically determine which upgrades on the database need to be executed and will notify you about the upgrade.
+
 NOTE: If you didn't use either a direct git repository which is still intact or the bundled version, you have to run the upgrade scripts still manually as it was for older versions.
 
 ## Upgrading from 0.9.0 or older
