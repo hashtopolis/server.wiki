@@ -4,7 +4,7 @@
 ### Installation
 [Prerequisites](https://github.com/s3inlc/hashtopolis/wiki/Server-Prerequisites)
 
-[Migration Update](https://github.com/s3inlc/hashtopolis/wiki/Migration-Update)
+[Upgrading](https://github.com/s3inlc/hashtopolis/wiki/Migration-Update)
 
 [Setup](https://github.com/s3inlc/hashtopolis/wiki/Installation)
 
