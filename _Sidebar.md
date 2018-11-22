@@ -8,7 +8,7 @@
 
 [Setup](https://github.com/s3inlc/hashtopolis/wiki/Installation)
 
-[Upgrading](https://github.com/s3inlc/hashtopolis/wiki/Upgrading-Hashtopolis)
+<!-- [Upgrading](https://github.com/s3inlc/hashtopolis/wiki/Upgrading-Hashtopolis)-->
 
 ### Configuration
 
