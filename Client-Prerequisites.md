@@ -1,6 +1,6 @@
 # Python Client
 
-Usage and requirements of the python client can be found [here](https://github.com/s3inlc/hashtopolis-agent/tree/master/python)
+Usage and requirements of the python client can be found [here](https://github.com/s3inlc/hashtopolis-agent-python)
 
 # C# Client
 
