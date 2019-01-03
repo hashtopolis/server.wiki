@@ -30,9 +30,8 @@
 
 # Client
 
-[Client Prerequisites](https://github.com/s3inlc/hashtopolis/wiki/Client-Prerequisites)
+[Client Prerequisites and Installation](https://github.com/s3inlc/hashtopolis-agent-python)
 
-[Client Manual](https://github.com/s3inlc/hashtopolis/wiki/Client-Manual)
 
 # Troubleshooting
 
