@@ -5,6 +5,6 @@ When you start with a clean Hashtopolis install there are some steps which you n
 - **Groups** If you plan to manage multiple groups, create groups to be able to later assign users and agents to them.
 - **Add files** If you are planning to run tasks with wordlists/rules you need to add them in the ```Files``` section.
 - **Add a hashlist** You can upload your first hashlist to the ```Hashlist``` section.
-- **Register an agent** To register an agent, create a voucher, download the binary from the ```Agents -> New Agent``` page, run it on your computer and enter the URL to connect to the server, followed by a voucher to register the client.
+- **Register an agent** To register an agent, create a voucher, download the binary from the ```Agents -> New Agent``` page, run it on your computer and enter the URL to connect to the server, followed by a voucher to register the client. See [Client Prerequisites and Installation](https://github.com/s3inlc/hashtopolis-agent-python)
 - **Adjust Permissions** When you added a new agent he is untrusted by default. If he should work on a task which contains files which are secret (which is default on files), you need to make the agent trusted first.
 - **Start Cracking** After you registered all your agents, let them run and lean back waiting for cracks ;)
