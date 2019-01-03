@@ -1,10 +1,12 @@
 # Python Client
+The Python Client is currently the reccomended client to be using with hashtopolis. 
 
 Usage and requirements of the python client can be found [here](https://github.com/s3inlc/hashtopolis-agent-python)
 
 # C# Client
+**The C# Client is deprecated in the newer versions of Hashtopolis server**
 
-Depending on which OS you want to run the client you need various prerequisites. Please make sure that you already installed the correct GPU drivers (if you have any GPU) or OpenCL drivers. We recommend that you make sure that Hashcat is running correctly, before trying to run it in an Hashtopolis Client. 
+Depending on which OS you want to run the client you need various prerequisites. Please make sure that you already installed the correct GPU drivers (if you have any GPU) or OpenCL drivers. We recommend that you make sure that Hashcat is running correctly, before trying to run it in a Hashtopolis Client. 
 
 ## Windows
 
