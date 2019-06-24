@@ -28,3 +28,4 @@ Important: You need to run all update scripts starting from the old version numb
 * v0.6.0 to v0.7.0
 * v0.7.x to v0.8.0
 * v0.8.0 to v0.9.0
+* v0.9.0 to v0.10.0
