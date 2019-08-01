@@ -13,7 +13,9 @@ Adjust the configuration variables to your need:
 - **Statustimer** How often should agent report its status during cracking in seconds. Default: 5
 - **Timefmt** Date/time format to display in admin (see PHP function date() for this)
 
-### Users
+### Users 
+
+**(This section is outdated and needs an update)**
 
 User accounts allow you to set user privileges to specific users.
 
