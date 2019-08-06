@@ -24,7 +24,7 @@ KeepAliveTimeout 10
 
 ### Video Tutorial (Thanks to winxp5421)
 
-[Hashtopolis Install video](https://youtu.be/u1ZDQLFV0Bo)
+[Hashtopolis Install video](https://youtu.be/O08gddjVbfc)
 
 ### Installation procedure
 
