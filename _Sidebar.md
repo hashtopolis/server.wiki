@@ -28,12 +28,12 @@
 
 [Reports](https://github.com/s3inlc/hashtopolis/wiki/Reports)
 
-# Client
+### Client
 
 [Client Prerequisites and Installation](https://github.com/s3inlc/hashtopolis-agent-python)
 
 [Legacy Client Info](https://github.com/s3inlc/hashtopolis/wiki/Client-Prerequisites)
 
-# Troubleshooting
+### Troubleshooting
 
 [Frequent Problems](https://github.com/s3inlc/hashtopolis/wiki/Frequent-Problems)
