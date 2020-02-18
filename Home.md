@@ -11,7 +11,8 @@ In this manual and in Hashtopolis itself, we use several terms. So let's make th
 - **Subtask**: Is inside a supertask. It has the same properties like a normal task, except that it's priority is only relevant inside the supertask.
 - **Keyspace**: Every task has a predefined key space which says how big set of keys will be searched. **Important note:** They keyspace shown on the UI is **NOT** indicative of the **ACTUAL** keyspace for a particular attack. To find out more about how the keyspace value is derived please see the [hashcat wiki.](https://hashcat.net/wiki/doku.php?id=frequently_asked_questions#what_is_a_keyspace)
 - **Chunk**: A chunk is a part of a keyspace assigned to a specific agent. If a chunk times out, it (or its part) will be reassigned to next free agent.
-- **Group**: User group which manages access to hashlists/tasks/agents. Used to apply a fine-grain access management.
+- **Access Management**: This manages the access to functions and actions. It is used to apply a fine-grain access management.
+- **Groups**: Used to separate hashlists/tasks/agents from each other if needed. It can be used to have separate independent user groups not interfering with each other.
 
 ## Setup
 
