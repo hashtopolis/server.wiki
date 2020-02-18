@@ -50,17 +50,11 @@ clone the source code and put it into the www dir:
 
 ```
 git clone https://github.com/s3inlc/hashtopolis.git
-cd hashtopolis/src
-sudo mkdir /var/www/hashtopolis
-sudo cp -r * /var/www/hashtopolis
+sudo cp -r hashtopolis /var/www/hashtopolis
 sudo chown -R www-data:www-data /var/www/hashtopolis
 ```
 
 Make sure that on Apache the "AllowOverride" directive is set to allow usage of .htaccess files. This way all the directories which should be protected from HTTP access will be automatically safe.
-
-cleanup:
-
-`sudo rm -r /var/www/hashtopolis/install`
 
 ## Nginx notes
 
