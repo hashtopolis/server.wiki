@@ -72,3 +72,8 @@ If the agent sends always benchmark result 0 back to the server, check what the 
 ### I cannot log in after installation and I'm using WAMP
 
 WAMP does aggressively cache everything, even php files which change during the installation of Hashtopolis. To be able to run with WAMP you need to turn of this caching feature by setting `opcache.enable=0` in the php.ini file.
+
+### Increment Bruteforce Tasks do not work!
+
+Internally hashcat handles increment commands as separate mask tasks. The command "looks like just one 'task' to the end-user but it is not"
+As such Hashtopolis cannot run incremented tasks. These tasks must be separated out into individual tasks and added as a set of preconfigured tasks which can, in turn, be set as a Supertask to achieve the same functionality as hashcat's increment feature.
