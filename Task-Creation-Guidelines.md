@@ -31,6 +31,26 @@ Example: `-a3 #HL# -1 Custom.hcchar ?1?1?1?1?1?1`
 
 Custom character files can and should be specified especially when dealing with special characters in masks. Simply place the characters you wish to run into a txt document and place the file into your command like any other wordlist. Be sure you specify the custom mask option (-1,-2,-3,-4) before the hcchar file. This prevents nasty command line confusion with special/escape characters.
 
+### Brute-force Increment
+
+Due to the way Hashcat handles incremental commands, you must separate your -i command into individual Brute-force tasks.
+To achieve the same functionality as a -i task you can add each mask as a preconfigured task then add each preconfigured task to a supertask.
+
+Hashcat Increment Example: `-a3 -i #HL# ?a?a?a?a`
+
+HtP equivalent "Increment" Exmaple:
+
+Preconfigured task #1 `-a3 #HL# ?a`
+
+Preconfigured task #2`-a3 #HL# ?a?a`
+
+Preconfigured task #3`-a3 #HL# ?a?a?a`
+
+Preconfigured task #4`-a3 #HL# ?a?a?a?a`
+
+Supertask contains {#1,#2,#3,#4}
+
+
 ### Hybrid
 
 Example:`-a6 #HL# Wordlist.txt ?a?a?a?a?a?a`
