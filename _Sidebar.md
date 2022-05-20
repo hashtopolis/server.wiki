@@ -34,6 +34,9 @@
 
 [Legacy Client Info](https://github.com/s3inlc/hashtopolis/wiki/Client-Prerequisites)
 
+### Development
+[Setup Development environment](https://github.com/hashtopolis/server/wiki/Development-environment)
+
 ### Troubleshooting
 
 [Frequent Problems](https://github.com/s3inlc/hashtopolis/wiki/Frequent-Problems)
