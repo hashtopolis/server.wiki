@@ -25,14 +25,16 @@ Once it has loaded the file it checks what it needs to start. In our case it see
 Hashtopolis passsword: hashtopolis
 Database user: hashtopolis
 Database password: hashtopolis
-Database root password: hashtopolis```
+Database root password: hashtopolis
+```
 
 Connect to the application using: http://127.0.0.1:8080/
 
 To connect to the database spawn a shell inside the development container:
 
 ```docker exec -it hashtopolis /bin/bash
-mysql -phashtopolis -uroot -hdb```
+mysql -phashtopolis -uroot -hdb
+```
 
 To connect an agent to the development container:
 `python3 hashtopolis.zip --url  http://127.0.0.1:8080/api/server.php --voucher devagent --debug`
