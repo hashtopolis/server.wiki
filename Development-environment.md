@@ -35,7 +35,7 @@ To connect to the database spawn a shell inside the development container:
 
 ```
 docker exec -it hashtopolis /bin/bash
-mysql -phashtopolis -uroot -hdb
+mysql -phashtopolis -uroot -hdb -Dhashtopolis
 ```
 
 To connect an agent to the development container:
