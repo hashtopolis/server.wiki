@@ -37,6 +37,10 @@ To connect to the database spawn a shell inside the development container:
 
 ```
 docker exec -it hashtopolis /bin/bash
+```
+
+And connect to the database
+```
 mysql -phashtopolis -uroot -hdb -Dhashtopolis
 ```
 
@@ -57,10 +61,14 @@ NOTE: This only work on intel-based devices; no GPU is required.
 ## Details
 The agent uses the docker network hashtopolis to connect to the hashtopolis server. In the devcontainer for the server a static voucher is created which is used by the agent. Inside the docker container the intel-opencl runtime is installed. This makes it possible to run Hashcat on a CPU.
 
-To manual start the agent inside the devcontainer:
+To manual start the agent inside the devcontainer first spawn a shell:
 
 ```
 docker exec -it hashtopolis_agent /bin/bash
+```
+
+Next start the agent
+```
 cd src/
 python3 . --url http://hashtopolis/api/server.php --debug --voucher devvoucher
 ```
