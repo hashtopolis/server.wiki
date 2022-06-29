@@ -60,7 +60,11 @@ The agent uses the docker network hashtopolis to connect to the hashtopolis serv
 To manual start the agent inside the devcontainer:
 
 ```
-docker exec hashtopolis_agent bash -c "cd src && python3 . --url http://hashtopolis/api/server.php --debug --voucher devvoucher"
+# First spawn a shell inside the devcontainer
+docker exec -it hashtopolis_agent /bin/bash
+# Go to the correct folder and start the agent.
+cd src/
+python3 . --url http://hashtopolis/api/server.php --debug --voucher devvoucher
 ```
 
 ## Nvidia support
