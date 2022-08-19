@@ -1,3 +1,5 @@
+## Classic Setup
+
 There are two ways to get the source of Hashtopolis: 
 
 - Clone the full repository to the location on the web server where it should run, protect the directories which are outside of `src` and keep the git repository intact.
@@ -8,3 +10,7 @@ NOTE: If you don't use one of these ways, updates will not be possible to applie
 Please check that you have the proper permissions set on files and folders within Hashtopolis' webroot.
 
 After the above is complete navigate to your Hashtopolis URL with your favorite browser and you should automatically be forwarded to the installation procedure.
+
+## Docker Setup
+
+TBD
