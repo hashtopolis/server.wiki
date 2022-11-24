@@ -14,7 +14,7 @@ To support the new frontend, the backend will be accessible through a new versio
 
 With this new API a completely new authentication mechanism will also be used, relying on OAuth2. This will allow easier coupling with existing authentication providers instead of always using Hashtopolis users with password.
 
-We already started to work on a PoC for the separation, which can be seen in Pull Request #832. We hope to have a real working version in Q1 next year, but all depends on the availability of the developers.
+We already started to work on a PoC for the separation, which can be seen in Pull Request [#832](https://github.com/hashtopolis/server/pull/832). We hope to have a real working version in Q1 next year, but all depends on the availability of the developers.
 
 The next step after the separation is done, is to start working on rewriting the backend in Python. With Python we are planning to create a service-based backend instead of a call-based backend. This allows to cache some lookups to improve performance, calculate values and have a queue based task distribution system. 
 
@@ -22,4 +22,4 @@ To summarize, what you can expect and when:
   * a new release within the upcoming weeks
   * a first workable PoC showcasing a new GUI and a new API together with a new authentication system, in Q1 2023.
 
-With this post we hopefully give some insights into the future of Hashtopolis, but we are also hoping to get some feedback on the plans. Either in Pull Request #832 or on Discord.
+With this post we hopefully give some insights into the future of Hashtopolis, but we are also hoping to get some feedback on the plans. Either in Pull Request [#832](https://github.com/hashtopolis/server/pull/832) or on Discord.
