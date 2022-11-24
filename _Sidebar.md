@@ -1,5 +1,8 @@
 [Home](https://github.com/s3inlc/hashtopolis/wiki)
 
+# News
+[Project Updates](https://github.com/s3inlc/hashtopolis/wiki/Project-Updates)
+
 # Server
 ### Installation
 [Prerequisites](https://github.com/s3inlc/hashtopolis/wiki/Server-Prerequisites)
