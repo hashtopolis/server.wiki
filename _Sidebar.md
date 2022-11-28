@@ -40,7 +40,7 @@
 ### Development
 [Setup Development environment](https://github.com/hashtopolis/server/wiki/Development-environment)
 
-[Release test plan](https://github.com/hashtopolis/server/wiki/Release-test-plan)
+[Release steps](https://github.com/hashtopolis/server/wiki/Release-steps)
 
 ### Troubleshooting
 
