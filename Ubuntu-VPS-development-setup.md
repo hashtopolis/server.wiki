@@ -1,4 +1,4 @@
-The setup mentioned above works great for local development, if you want to setup your development instance on a public facing system, for example a Ubuntu VPS system, a few tweaks are required.
+The setup mentioned in [[Development environment]] works great for local development. If you how-ever want to setup your development instance on a public facing system, for example a Ubuntu VPS system, a few tweaks are required.
 
 First and foremost ensure your VPS have enough resources (minimum of 2GB and 1CPU, recommended 4GB, 2CPU), else you end up fighting all kind of weird and wonderful errors, for example db container failing to start since database software (mysql) is running out-of-memory.
 
