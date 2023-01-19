@@ -22,4 +22,4 @@ To summarize, what you can expect and when:
   * a new release within the upcoming weeks
   * a first workable PoC showcasing a new GUI and a new API together with a new authentication system, in Q1 2023.
 
-With this post we hopefully give some insights into the future of Hashtopolis, but we are also hoping to get some feedback on the plans. Either in Pull Request [#832](https://github.com/hashtopolis/server/pull/832) or on Discord.
+With this post we hopefully give some insights into the future of Hashtopolis, but we are also hoping to get some feedback on the plans. Either in Pull Request [#845](https://github.com/hashtopolis/server/pull/845) or on Discord.
