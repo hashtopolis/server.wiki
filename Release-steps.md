@@ -19,6 +19,7 @@
 
 - [ ] add release commit to ci/HashtopolisTest.class.php
 - [ ] clean up built entries on archive with wrong version numbers
+- [ ] update the HEAD files of agent and server under the stable update track
 
 
 
