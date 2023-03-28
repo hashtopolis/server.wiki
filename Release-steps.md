@@ -9,7 +9,7 @@
 - [ ] insert newest hashcat version (hashtopolis.sql)
 - [ ] adjust update scripts (rename)
 - [ ] adjust server release notes (changelog.md)
-- [ ] rebuild doc pdfs (if needed)
+- [ ] rebuild doc pdfs, `pdflatex protocol.tex` and `pdflatex user-api.tex` (if needed)
 - [ ] update src/inc/info.php to new version number
 
 
