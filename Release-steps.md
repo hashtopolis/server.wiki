@@ -1,0 +1,33 @@
+# Agent + Server Release
+
+- [ ] update hash modes of hashcat (see below)
+- [ ] adjust version number of agent (initialize.py, README.md, changelog.md) 
+- [ ] adjust agent release notes (changelog.md)
+- [ ] release agent
+- [ ] do agent ./build.sh and copy over to server into src/bin/
+- [ ] update agent version in hashtopolis.sql and update script
+- [ ] insert newest hashcat version (hashtopolis.sql)
+- [ ] adjust update scripts (rename)
+- [ ] adjust server release notes (changelog.md)
+- [ ] rebuild doc pdfs (if needed)
+- [ ] update src/inc/info.php to new version number
+
+
+
+## Post Release
+
+- [ ] add release commit to ci/HashtopolisTest.class.php
+- [ ] clean up built entries on archive with wrong version numbers
+
+
+
+### Hashcat Modes Diff
+
+Take the sql entries and put into `dbmodes`. Take the hashcat wiki output and put it into `hcmodes`.
+
+```
+cat dbmodes | grep -Eo '\([0-9]+,' | tr -d '(,' > dbmodes.num
+cat hcmodes | cut -d'|' -f 1 | tr -d ' ' | sort -n > hcmodes.num
+comm -32 hcmodes.num dbmodes.num | tee diff
+```
+
