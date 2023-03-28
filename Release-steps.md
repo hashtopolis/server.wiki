@@ -12,6 +12,7 @@
 - [ ] rebuild doc pdfs, `pdflatex protocol.tex` and `pdflatex user-api.tex` (if needed)
 - [ ] update src/inc/info.php to new version number
 - [ ] release server
+- [ ] communicate release
 
 
 
