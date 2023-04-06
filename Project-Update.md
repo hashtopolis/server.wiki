@@ -1,3 +1,6 @@
+
+***
+
 # Cycle 1-3 update (Q1)
 As discussed in `Future of Hashtopolis` we have been working on a new API and a new UI. With this post we provide an update on the development of this.
 
@@ -30,6 +33,8 @@ The focus of the next cycle will primarily be used to implement the permission f
 
 ## Depreciation of the old UI
 Our goal is to deprecate the old UI at beginning of Q4 (thus around October 2023). Please try the new version out and provide us with feedback as soon as possible.
+
+***
 
 # Future of Hashtopolis
 
