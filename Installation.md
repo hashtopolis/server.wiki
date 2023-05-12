@@ -13,4 +13,22 @@ After the above is complete navigate to your Hashtopolis URL with your favorite 
 
 ## Docker Setup
 
-TBD
+**IMPORTANT** Instructions not ready yet
+
+With the release of version 0.14.0 the default installation method for Hashtopolis has been changed from using the bundled version to using Docker images. Currently, the Docker images are not hosted yet at the docker-hub, so you have to built them yourself.
+
+Requirements:
+
+* Instructions tested on Ubuntu 22.04
+* Install docker, https://docs.docker.com/engine/install/ubuntu/
+* Install docker compose v2 https://docs.docker.com/compose/install/linux/#install-using-the-repository
+
+1. Clone the web-ui repo: `git clone https://github.com/hashtopolis/web-ui.git`
+2. `cd web-ui`
+3. Build the web-ui repo and tag it `docker build . -t hashtopolis-web-ui:latest`
+4. Clone the server repo: `git clone https://github.com/hashtopolis/server.git`
+5. `cd server`
+6. Copy the env.example and edit the values to your likings `cp env.example .env`
+6. Build the server docker image `docker compose build`
+7. Start everything `docker compose up`
+8. Access the new Hashtopolis UI through: http://127.0.0.1:8080 and the new Hashtopolis UI through http://127.0.0.1:4200
