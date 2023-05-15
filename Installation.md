@@ -32,3 +32,98 @@ Requirements:
 6. Build the server docker image `docker compose build`
 7. Start everything `docker compose up`
 8. Access the new Hashtopolis UI through: http://127.0.0.1:8080 and the new Hashtopolis UI through http://127.0.0.1:4200
+
+## Upgrading non-docker setup
+(Not supported)
+
+1. Download newest release
+1. `curl -sS https://getcomposer.org/installer | php`
+2. `sudo mv composer.phar /usr/local/bin/composer`
+3. `sudo composer install --working-dir=/var/www/hashtopolis`
+4. Add the following snippet to your apache2 conf:
+```
+<Directory "/var/www/hashtopolis/src/api/v2">
+    AllowOverride All
+</Directory>
+```
+5. `service apache2 restart`
+
+## Upgrading non-docker to docker
+
+There are multiple ways to migrate the data from your non-docker setup to docker. You can of course completely start fresh; but if you want to migrate your data there are multiple ways to do this.
+
+You can reuse your old database server or also migrate the database to a docker container. If you want to keep your old database server, you can skip the steps of migrating the data.
+
+1. Install docker to your system (https://docs.docker.com/engine/install/ubuntu/)
+2. Create a database backup `mysqldump <database-name> > hashtopolis-backup.sql`
+3. Make copies of the following folders, can be found in the hashtopolis folder along side the index.php:
+  * files
+  * import
+  * log
+4. Create a docker-compose file:
+
+```
+version: '3.7'
+services:
+  hashtopolis-server:
+    container_name: hashtopolis-server
+    build:
+      context: .
+      target: hashtopolis-server-prod
+    restart: always
+    volumes:
+      - <path to where you want to store your files folder>:/usr/local/share/hashtopolis/files:Z
+      - <path to where you want to store your log folder>:/usr/local/share/hashtopolis/log:Z
+      - <path to where you want to store your import folder>:/usr/local/share/hashtopolis/import:Z
+    environment:
+      HASHTOPOLIS_DB_USER: $MYSQL_USER
+      HASHTOPOLIS_DB_PASS: $MYSQL_PASSWORD
+      HASHTOPOLIS_DB_HOST: $HASHTOPOLIS_DB_HOST
+      HASHTOPOLIS_DB_DATABASE: $MYSQL_DATABASE
+      HASHTOPOLIS_ADMIN_USER: $HASHTOPOLIS_ADMIN_USER
+      HASHTOPOLIS_ADMIN_PASSWORD: $HASHTOPOLIS_ADMIN_PASSWORD
+    depends_on:
+      - db
+    ports:
+      - 8080:80
+  db:
+    container_name: db
+    image: mysql:5.7
+    restart: always
+    volumes:
+      - db:/var/lib/mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: $MYSQL_ROOT_PASS
+      MYSQL_DATABASE: $MYSQL_DATABASE
+      MYSQL_USER: $MYSQL_USER
+      MYSQL_PASSWORD: $MYSQL_PASSWORD
+  hashtopolis-web-ui:
+    container_name: hashtopolis-web-ui
+    image: hashtopolis-web-ui:latest
+    restart: always
+    depends_on:
+      - hashtopolis-server
+    ports:
+      - 4200:4200
+volumes:
+  db:
+```
+
+Create a .env file and paste the following content:
+
+```
+MYSQL_ROOT_PASS=<password for the root user of the database container
+MYSQL_DATABASE=<database name to be used in hashtopolis>
+MYSQL_USER=<database user used for hashtopolis)
+MYSQL_PASSWORD=<password user for the database user>
+
+HASHTOPOLIS_ADMIN_USER=admin
+HASHTOPOLIS_ADMIN_PASSWORD=hashtopolis
+HASHTOPOLIS_DB_HOST=db
+```
+
+The HASHTOPOLIS_ADMIN_USER is only used during setup time and once you import the database backup will be replaced with your old data.
+
+1. Next, build the docker images. `docker compose build`
+  - NOTE: currently the web-ui is not available yet. You have to build and tag that manually: `docker build . -t hashtopolis-web-up:latest`
+2. Start the docker container `docker compose up`
