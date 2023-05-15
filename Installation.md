@@ -52,7 +52,9 @@ Requirements:
 
 There are multiple ways to migrate the data from your non-docker setup to docker. You can of course completely start fresh; but if you want to migrate your data there are multiple ways to do this.
 
-You can reuse your old database server or also migrate the database to a docker container. If you want to keep your old database server, you can skip the steps of migrating the data.
+### New database
+
+You can reuse your old database server or also migrate the database to a docker container.
 
 1. Install docker to your system (https://docs.docker.com/engine/install/ubuntu/)
 2. Create a database backup `mysqldump <database-name> > hashtopolis-backup.sql`
@@ -60,7 +62,8 @@ You can reuse your old database server or also migrate the database to a docker 
   * files
   * import
   * log
-4. Create a docker-compose file:
+4. Git clone server repo into a new folder
+4. Edit the docker-compose file:
 
 ```
 version: '3.7'
@@ -72,9 +75,7 @@ services:
       target: hashtopolis-server-prod
     restart: always
     volumes:
-      - <path to where you want to store your files folder>:/usr/local/share/hashtopolis/files:Z
-      - <path to where you want to store your log folder>:/usr/local/share/hashtopolis/log:Z
-      - <path to where you want to store your import folder>:/usr/local/share/hashtopolis/import:Z
+      - <path to where you want to store your hashtopolis files>:/usr/local/share/hashtopolis:Z
     environment:
       HASHTOPOLIS_DB_USER: $MYSQL_USER
       HASHTOPOLIS_DB_PASS: $MYSQL_PASSWORD
@@ -109,7 +110,7 @@ volumes:
   db:
 ```
 
-Create a .env file and paste the following content:
+Copy env.example to `.env` in the root of the cloned folder:
 
 ```
 MYSQL_ROOT_PASS=<password for the root user of the database container
@@ -126,4 +127,28 @@ The HASHTOPOLIS_ADMIN_USER is only used during setup time and once you import th
 
 1. Next, build the docker images. `docker compose build`
   - NOTE: currently the web-ui is not available yet. You have to build and tag that manually: `docker build . -t hashtopolis-web-up:latest`
+2. Copy the files, import, and log to the new location you refered to in the docker-compose file.
+3. In the same folder create a `config` folder: `mkdir config`
 2. Start the docker container `docker compose up`
+3. To migrate the data, first copy the database backup towards the server: `docker cp hashtopolis-backup.sql hashtopolis-server:/var/www/html`
+4. Login on the container: `docker exec -it hashtopolis-server /bin/bash`
+5. Import the data: `mysql -u root -d db -Dhashtopolis -p < hashtopolis-backup.sql`
+  - If you get errors like `Unknown collation: ‘utf8mb4_0900_ai_ci’` run the following two commands: `sed -i 's/utf8mb4_0900_ai_ci/utf8_general_ci/g' hashtopolis-server.sql` && `sed -i 's/CHARSET=utf8mb4/CHARSET=utf8/g' hashtopolis-backup.sql`
+6. Exit the container
+7. Copy the content of the PEPPER from the `inc/conf.php file and place them into `config/config.json`
+
+Example conf.php:
+```
+...
+$PEPPER = [..., ..., ..., ...];
+...
+```
+
+Becomes `config/config.json`:
+```
+{
+  "PEPPER": [..., ..., ..., ...],
+}
+```
+
+### Re-use database
