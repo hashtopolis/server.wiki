@@ -20,20 +20,6 @@ Important: You need to run all update scripts starting from the old version numb
 
 ## Upgrading to 0.14.0 (and from non-Docker to Docker)
 
-1. Download newest release
-1. `curl -sS https://getcomposer.org/installer | php`
-2. `sudo mv composer.phar /usr/local/bin/composer`
-3. `sudo composer install --working-dir=/var/www/hashtopolis`
-4. Add the following snippet to your apache2 conf:
-```
-<Directory "/var/www/hashtopolis/src/api/v2">
-    AllowOverride All
-</Directory>
-```
-5. `service apache2 restart`
-
-## Upgrading non-docker to docker
-
 There are multiple ways to migrate the data from your non-docker setup to docker. You can of course completely start fresh; but if you want to migrate your data there are multiple ways to do this.
 
 ### New database
@@ -135,6 +121,23 @@ Becomes `config/config.json`:
 }
 ```
 
-### Re-use database
+### Existing database
+
 
 1. Repeat all the steps above, but you don't need to export/import the database. Only make sure that you point the settings inside the `.env` file to your database server and that the database server is reachable from your container.
+
+## Upgrading to 0.14.0 without Docker
+
+With release 0.14.0, additional PHP packages are required. Those must be manually installed. From this release on, it is recommended to switch to docker based installations. If you want to keep using Hashtopolis directly with apache, the following steps are required.
+
+1. Download newest release
+1. `curl -sS https://getcomposer.org/installer | php`
+2. `sudo mv composer.phar /usr/local/bin/composer`
+3. `sudo composer install --working-dir=/var/www/hashtopolis`
+4. Add the following snippet to your apache2 conf:
+```
+<Directory "/var/www/hashtopolis/src/api/v2">
+    AllowOverride All
+</Directory>
+```
+5. `service apache2 restart`
