@@ -152,3 +152,5 @@ Becomes `config/config.json`:
 ```
 
 ### Re-use database
+
+1. Repeat all the steps above, but you don't need to export/import the database. Only make sure that you point the settings inside the `.env` file to your database server and that the database server is reachable from your container.
