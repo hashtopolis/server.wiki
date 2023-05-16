@@ -18,7 +18,7 @@ Starting from version 0.2.0-beta we provide upgrade scripts (located in the inst
 
 Important: You need to run all update scripts starting from the old version number up to the newest version which you checked out.
 
-## Upgrading to 0.14.0 (and from non-Docker to Docker)
+## Upgrading to 0.14.0 (from non-Docker to Docker)
 
 There are multiple ways to migrate the data from your non-docker setup to docker. You can of course completely start fresh; but if you want to migrate your data there are multiple ways to do this.
 
