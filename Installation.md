@@ -32,3 +32,89 @@ Requirements:
 6. Build the server docker image `docker compose build`
 7. Start everything `docker compose up`
 8. Access the new Hashtopolis UI through: http://127.0.0.1:8080 and the new Hashtopolis UI through http://127.0.0.1:4200
+
+## Without Docker
+
+**This method is not supported and only here to give some guidance. It recommended way to deploy Hashtopolis from version 0.14.0 is to use Docker.**
+
+OS Ubuntu 22.04
+
+Install the requirements
+
+```
+sudo apt update && sudo apt upgrade
+sudo apt install mysql-server
+sudo apt install apache2
+sudo apt install libapache2-mod-php php-mysql php php-gd php-pear php-curl
+sudo apt install git
+sudo a2enmod rewrite
+```
+
+Secure the mysql installation by running `mysql_secure_installation`
+
+Download the release bundle from: https://github.com/hashtopolis/server/releases
+
+Unzip the release zip to and change the ownership
+
+```
+sudo unzip server-x.x.x.zip -d /var/www/
+sudo mv /var/www/server-x.x.x /var/www/hashtopolis-server
+sudo chown -R www-data:www-data /var/www/hashtopolis-server
+
+curl -sS https://getcomposer.org/installer | php
+sudo mv composer.phar /usr/local/bin/composer
+sudo composer install --working-dir=/var/www/hashtopolis-server
+```
+
+New Angular web-ui
+
+Download the web-ui release via https://github.com/hashtopolis/web-ui/releases
+Unzip the release and open a terminal inside the web-ui folder
+
+```
+unzip web-ui-x.x.x.zip
+cd web-ui
+# Install nodejs, see https://github.com/nodesource/distributions#debinstall
+curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash -
+sudo apt-get install -y nodejs
+# Install Angular and the dependencies
+npm install
+
+# Edit the application file to point it to the hashtopolis server:
+sed -i 's/localhost:8080/<ip of hashtopolis backend server>:8080/g' src/config/default/app/main.ts
+
+# Build a package to be used with apache
+npm run build
+sudo mkdir -p /var/www/hashtopolis-web-ui/
+sudo cp -r dist/* /var/www/hashtopolis-web-ui/
+sudo chown -R www-data:www-data /var/www/hashtopolis-web-ui/
+
+sudo vi /etc/apache2/site-enabled/000-default.conf
+# Replace the file with roughly the following contents
+<VirtualHost *:8080>
+        ServerAdmin webmaster@localhost
+        DocumentRoot /var/www/hashtopolis-server/src
+
+        ErrorLog ${APACHE_LOG_DIR}/error.log
+        CustomLog ${APACHE_LOG_DIR}/access.log combined
+
+        <Directory "/var/www/hashtopolis-server/src/">
+            AllowOverride All
+        </Directory>
+</VirtualHost>
+
+<VirtualHost *:4200>
+        ServerAdmin webmaster@localhost
+        DocumentRoot /var/www/hashtopolis-web-ui
+
+        ErrorLog ${APACHE_LOG_DIR}/error.log
+        CustomLog ${APACHE_LOG_DIR}/access.log combined
+
+</VirtualHost>
+sudo vi /etc/apache2/ports.conf
+# Replace the file with roughly the following contents:
+Listen 8080
+Listen 4200
+sudo service apache2 restart
+```
+
