@@ -26,6 +26,7 @@ Requirements:
 1. Clone the web-ui repo: `git clone https://github.com/hashtopolis/web-ui.git`
 2. `cd web-ui`
 3. Build the web-ui repo and tag it `docker build . -t hashtopolis-web-ui:latest`
+4. Move one directory back `cd ..`
 4. Clone the server repo: `git clone https://github.com/hashtopolis/server.git`
 5. `cd server`
 6. Copy the env.example and edit the values to your likings `cp env.example .env`
