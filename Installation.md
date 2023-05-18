@@ -19,8 +19,8 @@ With the release of version 0.14.0 the default installation method for Hashtopol
 
 Requirements:
 
-* Instructions tested on Ubuntu 22.04
-* Install docker, https://docs.docker.com/engine/install/ubuntu/
+* Instructions tested on Ubuntu 22.04 & Windows 11 (WSL2)
+* Install docker, https://docs.docker.com/engine/install/ubuntu/ or https://docs.docker.com/desktop/install/windows-install/
 * Install docker compose v2 https://docs.docker.com/compose/install/linux/#install-using-the-repository
 
 1. Clone the web-ui repo: `git clone https://github.com/hashtopolis/web-ui.git`
