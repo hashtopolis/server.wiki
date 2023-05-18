@@ -24,15 +24,22 @@ Requirements:
 * Install docker compose v2 https://docs.docker.com/compose/install/linux/#install-using-the-repository
 
 1. Clone the web-ui repo: `git clone https://github.com/hashtopolis/web-ui.git`
-2. `cd web-ui`
-3. Build the web-ui repo and tag it `docker build . -t hashtopolis-web-ui:latest`
-4. Move one directory back `cd ..`
-4. Clone the server repo: `git clone https://github.com/hashtopolis/server.git`
-5. `cd server`
-6. Copy the env.example and edit the values to your likings `cp env.example .env`
-6. Build the server docker image `docker compose build`
-7. Start everything `docker compose up`
-8. Access the new Hashtopolis UI through: http://127.0.0.1:8080 and the new Hashtopolis UI through http://127.0.0.1:4200
+1. `cd web-ui`
+1. Build the web-ui repo and tag it `docker build . -t hashtopolis-web-ui:latest`
+1. Move one directory back `cd ..`
+1. Clone the server repo: `git clone https://github.com/hashtopolis/server.git`
+1. `cd server`
+1. Switch to docker branch `git checkout feature/docker-install`
+1. Check output of `file docker-entrypoint.sh` if it mentions 'with CRLF line terminators' your git checkout is converting line-ending on checkout, which is causing issues for files within the docker container. This is common behaviour for example within Windows (WSL) instances, to fix:
+   1. `git config core.eol lf`
+   1. `git config core.autocrlf input`
+   1. `git rm -rf --cached .`
+   1. `git reset --hard HEAD`
+   1. Check output of `file docker-entrypoint.sh` is should output: 'docker-entrypoint.sh: Bourne-Again shell script, ASCII text executable'
+1. Copy the env.example and edit the values to your likings `cp env.example .env`
+1. Build the server docker image `docker compose build`
+1. Start everything `docker compose up`
+1. Access the new Hashtopolis UI through: http://127.0.0.1:8080 and the new Hashtopolis UI through http://127.0.0.1:4200 using the credentials (user=admin, password=hashtopolis)
 
 ## Without Docker
 
