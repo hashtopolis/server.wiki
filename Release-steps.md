@@ -36,3 +36,17 @@ cat hcmodes | cut -d'|' -f 1 | tr -d ' ' | sort -n > hcmodes.num
 comm -32 hcmodes.num dbmodes.num | tee diff
 ```
 
+### Build, Tag and Push
+
+```
+cd server/
+docker build -t hashtopolis/backend:latest -t hashtopolis/backend:<version> .
+docker push hashtopolis/backend:latest
+docker push hashtopolis/backend:<version>
+
+cd web-ui/
+docker build -t hashtopolis/frontend:latest -t hashtopolis/frontend:<version> .
+docker push hashtopolis/frontend:latest
+docker push hashtopolis/frontend:<version>
+```
+
