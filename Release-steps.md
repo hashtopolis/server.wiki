@@ -12,6 +12,8 @@
 - [ ] rebuild doc pdfs, `pdflatex protocol.tex` and `pdflatex user-api.tex` (if needed)
 - [ ] update src/inc/info.php to new version number
 - [ ] release server
+- [ ] build docker image server, tag latest, tag version and push both
+- [ ] build docker image web-ui, tag latest, tag version and push both
 - [ ] communicate release
 
 
