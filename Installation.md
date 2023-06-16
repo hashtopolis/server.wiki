@@ -17,8 +17,7 @@ Requirements:
 1. Edit the `.env` file and change the settings to your likings `nano .env`
    1. Optional: if you want to test the new API and new UI, set the `HASHTOPOLIS_APIV2_ENABLE` to `1` inside the `.env` file. **NOTE: The APIv2 and UIv2 are a technical preview. Currently when enable everyone through the new API will be fully admin!**
 1. `docker compose up`
-
-Access Hashtopolis through http://127.0.0.1:8080 or the new UI when you set `HASHTOPOLIS_APIV2_ENABLE` to `1` http://127.0.0.1:4200
+1. Access the Hashtopolis UI through: http://127.0.0.1:8080 and the new Hashtopolis UI through http://127.0.0.1:4200 using the credentials (user=admin, password=hashtopolis)
 
 ### Build it yourself
 
@@ -37,9 +36,10 @@ When using WSL2, please enable Docker Compose V2 and WSL Integration in Dokter D
    1. `git reset --hard HEAD`
    1. Check output of `file docker-entrypoint.sh` is should output: 'docker-entrypoint.sh: Bourne-Again shell script, ASCII text executable'
 1. Copy the env.example and edit the values to your likings `cp env.example .env`
+   1. Optional: if you want to test the new API and new UI, set the `HASHTOPOLIS_APIV2_ENABLE` to `1` inside the `.env` file. **NOTE: The APIv2 and UIv2 are a technical preview. Currently when enable everyone through the new API will be fully admin!**
 1. Build the server docker image `docker compose build`
 1. Start everything `docker compose up`
-1. Access the new Hashtopolis UI through: http://127.0.0.1:8080 and the new Hashtopolis UI through http://127.0.0.1:4200 using the credentials (user=admin, password=hashtopolis)
+1. Access the Hashtopolis UI through: http://127.0.0.1:8080 and the new Hashtopolis UI through http://127.0.0.1:4200 using the credentials (user=admin, password=hashtopolis)
 
 ## Without Docker
 
