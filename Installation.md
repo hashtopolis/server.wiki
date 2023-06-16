@@ -4,6 +4,7 @@
 
 With the release of version 0.14.0 the default installation method for Hashtopolis has been changed from using the bundled version to using Docker images. The official Docker images are published at: https://hub.docker.com/u/hashtopolis
 
+Requirements:
 * Instructions tested on Ubuntu 22.04 & Windows 11 (WSL2)
 * Install docker, https://docs.docker.com/engine/install/ubuntu/ or https://docs.docker.com/desktop/install/windows-install/
 * Install docker compose v2 https://docs.docker.com/compose/install/linux/#install-using-the-repository
@@ -14,10 +15,13 @@ With the release of version 0.14.0 the default installation method for Hashtopol
 1. `wget https://raw.githubusercontent.com/hashtopolis/server/master/docker-compose.yml`
 1. `wget https://raw.githubusercontent.com/hashtopolis/server/master/env.example -O .env`
 1. Edit the `.env` file and change the settings to your likings `nano .env`
-1. Optional: if you want to test the new API and new UI, set the `HASHTOPOLIS_APIV2_ENABLE` to `1` inside the `.env` file. **NOTE: The APIv2 and UIv2 are a technical preview. Currently when enable everyone through the new API will be fully admin!**
+   1. Optional: if you want to test the new API and new UI, set the `HASHTOPOLIS_APIV2_ENABLE` to `1` inside the `.env` file. **NOTE: The APIv2 and UIv2 are a technical preview. Currently when enable everyone through the new API will be fully admin!**
 1. `docker compose up`
 
-Requirements:
+* Access Hashtopolis through http://127.0.0.1:8080
+
+or the new UI when you set `HASHTOPOLIS_APIV2_ENABLE` to `1`
+* http://127.0.0.1:4200
 
 ### Build it yourself
 
@@ -29,8 +33,7 @@ When using WSL2, please enable Docker Compose V2 and WSL Integration in Dokter D
 1. Move one directory back `cd ..`
 1. Clone the server repo: `git clone https://github.com/hashtopolis/server.git`
 1. `cd server`
-1. Switch to docker branch `git checkout feature/docker-install`
-1. Check output of `file docker-entrypoint.sh` if it mentions 'with CRLF line terminators' your git checkout is converting line-ending on checkout, which is causing issues for files within the docker container. This is common behaviour for example within Windows (WSL) instances, to fix:
+1. Optional: Check output of `file docker-entrypoint.sh` if it mentions 'with CRLF line terminators' your git checkout is converting line-ending on checkout, which is causing issues for files within the docker container. This is common behaviour for example within Windows (WSL) instances, to fix:
    1. `git config core.eol lf`
    1. `git config core.autocrlf input`
    1. `git rm -rf --cached .`
