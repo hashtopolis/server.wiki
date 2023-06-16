@@ -18,7 +18,6 @@ In this manual and in Hashtopolis itself, we use several terms. So let's make th
 
 ### Server
 
-- [[Server-Prerequisites]]
 - [[Installation]]
 
 If you want to migrate/upgrade from an old Hashtopolis installation, see here: [[Migration/Update]]
