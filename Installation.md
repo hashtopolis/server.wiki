@@ -18,10 +18,7 @@ Requirements:
    1. Optional: if you want to test the new API and new UI, set the `HASHTOPOLIS_APIV2_ENABLE` to `1` inside the `.env` file. **NOTE: The APIv2 and UIv2 are a technical preview. Currently when enable everyone through the new API will be fully admin!**
 1. `docker compose up`
 
-* Access Hashtopolis through http://127.0.0.1:8080
-
-or the new UI when you set `HASHTOPOLIS_APIV2_ENABLE` to `1`
-* http://127.0.0.1:4200
+Access Hashtopolis through http://127.0.0.1:8080 or the new UI when you set `HASHTOPOLIS_APIV2_ENABLE` to `1` http://127.0.0.1:4200
 
 ### Build it yourself
 
