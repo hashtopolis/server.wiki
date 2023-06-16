@@ -14,7 +14,7 @@ With the release of version 0.14.0 the default installation method for Hashtopol
 1. `wget https://raw.githubusercontent.com/hashtopolis/server/master/docker-compose.yml`
 1. `wget https://raw.githubusercontent.com/hashtopolis/server/master/env.example -O .env`
 1. Edit the `.env` file and change the settings to your likings `nano .env`
-  * Optional: if you want to test the new API and new UI, set the `HASHTOPOLIS_APIV2_ENABLE` to `1` inside the `.env` file. **NOTE: The APIv2 and UIv2 are a technical preview. Currently when enable everyone through the new API will be fully admin!**
+1. Optional: if you want to test the new API and new UI, set the `HASHTOPOLIS_APIV2_ENABLE` to `1` inside the `.env` file. **NOTE: The APIv2 and UIv2 are a technical preview. Currently when enable everyone through the new API will be fully admin!**
 1. `docker compose up`
 
 Requirements:
