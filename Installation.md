@@ -1,27 +1,27 @@
-## Classic Setup
-
-There are two ways to get the source of Hashtopolis: 
-
-- Clone the full repository to the location on the web server where it should run, protect the directories which are outside of `src` and keep the git repository intact.
-- Download the bundled version (https://archive.hashtopolis.org/server) which only contains the files which are required to run Hashtopolis (without CI and doc folder), extract it at the desired location.
-
-NOTE: If you don't use one of these ways, updates will not be possible to applied directly. If you're hesitating to download the bundled version, you can bundle it yourself from the repository by navigating into the `ci/` directory and run `./bundle.sh`. With the created zip you then can proceed the same as with the bundle download.
-
-Please check that you have the proper permissions set on files and folders within Hashtopolis' webroot.
-
-After the above is complete navigate to your Hashtopolis URL with your favorite browser and you should automatically be forwarded to the installation procedure.
+# Setup
 
 ## Docker Setup
 
-**IMPORTANT** Instructions not ready yet
-
-With the release of version 0.14.0 the default installation method for Hashtopolis has been changed from using the bundled version to using Docker images. Currently, the Docker images are not hosted yet at the docker-hub, so you have to built them yourself.
-
-Requirements:
+With the release of version 0.14.0 the default installation method for Hashtopolis has been changed from using the bundled version to using Docker images. The official Docker images are published at: https://hub.docker.com/u/hashtopolis
 
 * Instructions tested on Ubuntu 22.04 & Windows 11 (WSL2)
 * Install docker, https://docs.docker.com/engine/install/ubuntu/ or https://docs.docker.com/desktop/install/windows-install/
 * Install docker compose v2 https://docs.docker.com/compose/install/linux/#install-using-the-repository
+
+### Using Docker hub
+
+1. Create a folder `mkdir hashtopolis` and change into the folder `cd hashtopolis`
+1. `wget https://raw.githubusercontent.com/hashtopolis/server/master/docker-compose.yml`
+1. `wget https://raw.githubusercontent.com/hashtopolis/server/master/env.example -O .env`
+1. Edit the `.env` file and change the settings to your likings
+1. Optional: if you want to test the new API and new UI, set the `HASHTOPOLIS_APIV2_ENABLE` to `1`. **NOTE: The APIv2 and UIv2 are a technical preview. Currently when enable everyone through the new API will be fully admin!**
+1. `docker compose up`
+
+Requirements:
+
+### Build it yourself
+
+When using WSL2, please enable Docker Compose V2 and WSL Integration in Dokter Desktop
 
 1. Clone the web-ui repo: `git clone https://github.com/hashtopolis/web-ui.git`
 1. `cd web-ui`
@@ -47,7 +47,7 @@ Requirements:
 
 OS Ubuntu 22.04
 
-Install the requirements
+### Install the requirements
 
 ```
 sudo apt update && sudo apt upgrade
@@ -60,7 +60,26 @@ sudo a2enmod rewrite
 
 Secure the mysql installation by running `mysql_secure_installation`
 
+### Configuration
+
+You may want to increase these PHP parameters to accommodate your intended usage.
+
+```
+sudo nano /etc/php/7.0/apache2/php.ini
+memory_limit = ...
+upload_max_filesize = ...
+post_max_size = ...
+```
+
+In order to leverage the usage of TCP sessions in the python client, the timeout of the server needs to be set to something higher than your status update time (5s by default) (in Apache2 the timeout is 5s by default). For Apache2 you need to add/modify following setting:
+
+```
+KeepAliveTimeout 10
+```
+
 Download the release bundle from: https://github.com/hashtopolis/server/releases
+
+### Install Hashtopolis
 
 Unzip the release zip to and change the ownership
 
@@ -74,7 +93,22 @@ sudo mv composer.phar /usr/local/bin/composer
 sudo composer install --working-dir=/var/www/hashtopolis-server
 ```
 
-New Angular web-ui
+### New Angular web-ui
+
+**The new web-ui is currently in preview! You need to manually enable it by setting an environment variable.**
+
+Insite you apache2 virtualhost config
+
+```
+nano /etc/apache2/sites-enabled/000-default.conf
+
+<VirtualHost :80>
+   ...
+   SetEnv HASHTOPOLIS_APIV2_ENABLE 1
+   ...
+</VirtualHost>
+
+```
 
 Download the web-ui release via https://github.com/hashtopolis/web-ui/releases
 Unzip the release and open a terminal inside the web-ui folder
@@ -126,3 +160,8 @@ Listen 4200
 sudo service apache2 restart
 ```
 
+### Video Tutorial (Thanks to winxp5421)
+
+This is for Ubuntu 16.10 and for Hashtopolis release 0.13.1
+
+[Hashtopolis Install video](https://youtu.be/O08gddjVbfc)
