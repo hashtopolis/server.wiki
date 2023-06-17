@@ -105,8 +105,7 @@ Unzip the release zip
 
 ```
 unzip server-x.x.x.zip
-sudo mv server-x.x.x/src/ /var/www/hashtopolis-backend
-sudo mv server-x.x.x/composer.json /var/www/hashtopolis-backend
+sudo mv server-x.x.x/ /var/www/hashtopolis-backend
 
 curl -sS https://getcomposer.org/installer | php
 sudo mv composer.phar /usr/local/bin/composer
@@ -118,13 +117,13 @@ Point your Apache config towards your Hashtopolis instance
 ```
 sudo nano /etc/apache2/sites-enabled/000-default.conf
 ...
-    DocumentRoot /var/www/hashtopolis-backend
+    DocumentRoot /var/www/hashtopolis-backend/src
 ...
 ```
 
 Set the database password in a config file
 ```
-sudo nano /var/www/hashtopolis-backend/inc/conf.php
+sudo nano /var/www/hashtopolis-backend/src/inc/conf.php
 <?php
 //START CONFIG
 $CONN['user'] = 'hashtopolis';
@@ -144,26 +143,16 @@ $DIRECTORIES = [
 
 Create the Hashtopolis user, setup database and fix permissions
 ```
-sudo php -f /var/www/hashtopolis-backend/inc/load.php
+sudo php -f /var/www/hashtopolis-backend/src/inc/load.php
 sudo chown -R www-data:www-data /var/www/hashtopolis-backend
 sudo systemctl restart apache2
 ```
 
+All done! Access Hashtopolis via: http://<server ip>/
+
 ### New Angular web-ui
 
-**The new web-ui is currently in preview! You need to manually enable it by setting an environment variable.**
-
-Insite you apache2 virtualhost config
-
-```
-nano /etc/apache2/sites-enabled/000-default.conf
-
-<VirtualHost :80>
-   ...
-   SetEnv HASHTOPOLIS_APIV2_ENABLE 1
-   ...
-</VirtualHost>
-```
+**The new web-ui is currently in preview! When enabling this, everyone using the new web-ui will become full admin user!!!**
 
 Download the web-ui release via https://github.com/hashtopolis/web-ui/releases
 Unzip the release and open a terminal inside the web-ui folder
@@ -182,37 +171,41 @@ sed -i 's/localhost:8080/<ip of hashtopolis backend server>:8080/g' src/config/d
 
 # Build a package to be used with apache
 npm run build
-sudo mkdir -p /var/www/hashtopolis-web-ui/
-sudo cp -r dist/* /var/www/hashtopolis-web-ui/
-sudo chown -R www-data:www-data /var/www/hashtopolis-web-ui/
+sudo mkdir -p /var/www/hashtopolis-frontend/
+sudo cp -r dist/* /var/www/hashtopolis-frontend/
+sudo chown -R www-data:www-data /var/www/hashtopolis-frontend/
 
-sudo vi /etc/apache2/site-enabled/000-default.conf
+sudo nano /etc/apache2/sites-enabled/000-default.conf
 # Replace the file with roughly the following contents
+# IMPORTANT, if you don't set the HASHTOPOLIS_APIV2_ENABLE environment variable in the config. The APIv2 will not be enabled!
 <VirtualHost *:8080>
+        
         ServerAdmin webmaster@localhost
-        DocumentRoot /var/www/hashtopolis-server/src
+        DocumentRoot /var/www/hashtopolis-backend/src/
+
+        SetEnv HASHTOPOLIS_APIV2_ENABLE 1
 
         ErrorLog ${APACHE_LOG_DIR}/error.log
         CustomLog ${APACHE_LOG_DIR}/access.log combined
 
-        <Directory "/var/www/hashtopolis-server/src/">
+        <Directory "/var/www/hashtopolis-backend/">
             AllowOverride All
         </Directory>
 </VirtualHost>
 
 <VirtualHost *:4200>
         ServerAdmin webmaster@localhost
-        DocumentRoot /var/www/hashtopolis-web-ui
+        DocumentRoot /var/www/hashtopolis-frontend
 
         ErrorLog ${APACHE_LOG_DIR}/error.log
         CustomLog ${APACHE_LOG_DIR}/access.log combined
 
 </VirtualHost>
-sudo vi /etc/apache2/ports.conf
+sudo nano /etc/apache2/ports.conf
 # Replace the file with roughly the following contents:
 Listen 8080
 Listen 4200
-sudo service apache2 restart
+sudo systemctl restart apache2
 ```
 
 ### Video Tutorial (Thanks to winxp5421)
