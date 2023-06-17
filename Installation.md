@@ -146,6 +146,7 @@ Create the Hashtopolis user, setup database and fix permissions
 ```
 sudo php -f /var/www/hashtopolis-backend/inc/load.php
 sudo chown -R www-data:www-data /var/www/hashtopolis-backend
+sudo systemctl restart apache2
 ```
 
 ### New Angular web-ui
