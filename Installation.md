@@ -93,17 +93,19 @@ KeepAliveTimeout 10
 ...
 ```
 
+
+
+### Install Hashtopolis
+
 Download the release bundle from: https://github.com/hashtopolis/server/releases
 
 `wget https://github.com/hashtopolis/server/archive/refs/tags/v0.14.0.zip -O server-0.14.0.zip`
 
-### Install Hashtopolis
-
 Unzip the release zip to and change the ownership
 
 ```
-sudo unzip server-x.x.x.zip -d /var/www/
-sudo mv /var/www/server-x.x.x/ /var/www/hashtopolis-backend
+sudo unzip server-x.x.x.zip
+sudo mv server-x.x.x/src/ /var/www/hashtopolis-backend
 sudo chown -R www-data:www-data /var/www/hashtopolis-backend
 
 curl -sS https://getcomposer.org/installer | php
