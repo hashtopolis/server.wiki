@@ -54,11 +54,22 @@ sudo apt update && sudo apt upgrade
 sudo apt install mysql-server
 sudo apt install apache2
 sudo apt install libapache2-mod-php php-mysql php php-gd php-pear php-curl
-sudo apt install git
+sudo apt install git unzip curl
 sudo a2enmod rewrite
 ```
 
 Secure the mysql installation by running `mysql_secure_installation`
+
+
+### Setup database
+
+```
+sudo mysql 
+CREATE DATABASE hashtopolis;
+CREATE USER 'hashtopolis'@'localhost' IDENTIFIED BY '<PASSWORD HERE>';
+GRANT ALL PRIVILEGES ON hashtopolis.* TO 'hashtopolis'@'localhost' WITH GRANT OPTION;
+exit
+```
 
 ### Configuration
 
@@ -84,18 +95,54 @@ KeepAliveTimeout 10
 
 Download the release bundle from: https://github.com/hashtopolis/server/releases
 
+`wget https://github.com/hashtopolis/server/archive/refs/tags/v0.14.0.zip -O server-0.14.0.zip`
+
 ### Install Hashtopolis
 
 Unzip the release zip to and change the ownership
 
 ```
 sudo unzip server-x.x.x.zip -d /var/www/
-sudo mv /var/www/server-x.x.x /var/www/hashtopolis-server
-sudo chown -R www-data:www-data /var/www/hashtopolis-server
+sudo mv /var/www/server-x.x.x/ /var/www/hashtopolis-backend
+sudo chown -R www-data:www-data /var/www/hashtopolis-backend
 
 curl -sS https://getcomposer.org/installer | php
 sudo mv composer.phar /usr/local/bin/composer
-sudo composer install --working-dir=/var/www/hashtopolis-server
+sudo composer install --working-dir=/var/www/hashtopolis-backend
+```
+
+Point your Apache config towards your Hashtopolis instance
+
+```
+sudo nano /etc/apache2/sites-enabled/000-default.conf
+...
+    DocumentRoot /var/www/hashtopolis-backend/src
+...
+```
+
+Set the database password in a config file
+```
+sudo nano /var/www/hashtopolis-backend/src/inc/conf.php
+<?php
+//START CONFIG
+$CONN['user'] = 'hashtopolis';
+$CONN['pass'] = 'hashtopolis';
+$CONN['server'] = 'localhost';
+$CONN['db'] = 'hashtopolis';
+$CONN['port'] = '3306';
+
+$DIRECTORIES = [
+  "files" => "/var/www/hashtopolis-backend/files/",
+  "import" => "/var/www/hashtopolis-backend/import/",
+  "log" => "/var/www/hashtopolis-backend/log/",
+  "config" => "/var/www/hashtopolis-backend/config/",
+];
+//END CONFIG
+```
+
+Create the Hashtopolis user
+```
+sudo php -f /var/www/hashtopolis-backend/src/inc/load.php
 ```
 
 ### New Angular web-ui
@@ -112,7 +159,6 @@ nano /etc/apache2/sites-enabled/000-default.conf
    SetEnv HASHTOPOLIS_APIV2_ENABLE 1
    ...
 </VirtualHost>
-
 ```
 
 Download the web-ui release via https://github.com/hashtopolis/web-ui/releases
