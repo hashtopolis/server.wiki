@@ -101,12 +101,12 @@ Download the release bundle from: https://github.com/hashtopolis/server/releases
 
 `wget https://github.com/hashtopolis/server/archive/refs/tags/v0.14.0.zip -O server-0.14.0.zip`
 
-Unzip the release zip to and change the ownership
+Unzip the release zip
 
 ```
-sudo unzip server-x.x.x.zip
+unzip server-x.x.x.zip
 sudo mv server-x.x.x/src/ /var/www/hashtopolis-backend
-sudo chown -R www-data:www-data /var/www/hashtopolis-backend
+sudo mv server-x.x.x/composer.json /var/www/hashtopolis-backend
 
 curl -sS https://getcomposer.org/installer | php
 sudo mv composer.phar /usr/local/bin/composer
@@ -118,7 +118,7 @@ Point your Apache config towards your Hashtopolis instance
 ```
 sudo nano /etc/apache2/sites-enabled/000-default.conf
 ...
-    DocumentRoot /var/www/hashtopolis-backend/src
+    DocumentRoot /var/www/hashtopolis-backend
 ...
 ```
 
@@ -128,7 +128,7 @@ sudo nano /var/www/hashtopolis-backend/src/inc/conf.php
 <?php
 //START CONFIG
 $CONN['user'] = 'hashtopolis';
-$CONN['pass'] = 'hashtopolis';
+$CONN['pass'] = '<PASSWORD HERE>';
 $CONN['server'] = 'localhost';
 $CONN['db'] = 'hashtopolis';
 $CONN['port'] = '3306';
@@ -142,9 +142,10 @@ $DIRECTORIES = [
 //END CONFIG
 ```
 
-Create the Hashtopolis user
+Create the Hashtopolis user, setup database and fix permissions
 ```
 sudo php -f /var/www/hashtopolis-backend/src/inc/load.php
+sudo chown -R www-data:www-data /var/www/hashtopolis-backend
 ```
 
 ### New Angular web-ui
