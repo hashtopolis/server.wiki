@@ -124,7 +124,7 @@ sudo nano /etc/apache2/sites-enabled/000-default.conf
 
 Set the database password in a config file
 ```
-sudo nano /var/www/hashtopolis-backend/src/inc/conf.php
+sudo nano /var/www/hashtopolis-backend/inc/conf.php
 <?php
 //START CONFIG
 $CONN['user'] = 'hashtopolis';
