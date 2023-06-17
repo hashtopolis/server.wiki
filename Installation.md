@@ -148,7 +148,7 @@ sudo chown -R www-data:www-data /var/www/hashtopolis-backend
 sudo systemctl restart apache2
 ```
 
-All done! Access Hashtopolis via: http://server ip/
+All done! Access Hashtopolis via port 80: http://localhost/
 
 ### New Angular web-ui
 
