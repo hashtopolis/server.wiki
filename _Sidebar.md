@@ -42,7 +42,7 @@
 
 [UI Design](https://github.com/hashtopolis/server/wiki/UI-Design)
 
-[API Design](https://github.com/hashtopolis/server/wiki/UI-Design)
+[API Design](https://github.com/hashtopolis/server/wiki/API-Design)
 
 ### Troubleshooting
 
