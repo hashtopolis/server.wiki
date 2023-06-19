@@ -40,6 +40,10 @@
 
 [Release steps](https://github.com/hashtopolis/server/wiki/Release-steps)
 
+[UI Design](https://github.com/hashtopolis/server/wiki/UI-Design)
+
+[API Design](https://github.com/hashtopolis/server/wiki/UI-Design)
+
 ### Troubleshooting
 
 [Frequent Problems](https://github.com/s3inlc/hashtopolis/wiki/Frequent-Problems)
