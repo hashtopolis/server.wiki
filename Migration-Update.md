@@ -95,8 +95,6 @@ HASHTOPOLIS_DB_HOST=db
 
 The HASHTOPOLIS_ADMIN_USER is only used during setup time and once you import the database backup will be replaced with your old data.
 
-1. Next, build the docker images. `docker compose build`
-  - NOTE: currently the web-ui is not available yet. You have to build and tag that manually: `docker build . -t hashtopolis-web-up:latest`
 2. Copy the files, import, and log to the new location you refered to in the docker-compose file.
 3. In the same folder create a `config` folder: `mkdir config`
 2. Start the docker container `docker compose up`
@@ -123,21 +121,4 @@ Becomes `config/config.json`:
 
 ### Existing database
 
-
 1. Repeat all the steps above, but you don't need to export/import the database. Only make sure that you point the settings inside the `.env` file to your database server and that the database server is reachable from your container.
-
-## Upgrading to 0.14.0 without Docker
-
-With release 0.14.0, additional PHP packages are required. Those must be manually installed. From this release on, it is recommended to switch to docker based installations. If you want to keep using Hashtopolis directly with apache, the following steps are required.
-
-1. Download newest release
-1. `curl -sS https://getcomposer.org/installer | php`
-2. `sudo mv composer.phar /usr/local/bin/composer`
-3. `sudo composer install --working-dir=/var/www/hashtopolis`
-4. Add the following snippet to your apache2 conf:
-```
-<Directory "/var/www/hashtopolis/src/api/v2">
-    AllowOverride All
-</Directory>
-```
-5. `service apache2 restart`
