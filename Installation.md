@@ -25,7 +25,7 @@ When using WSL2, please enable Docker Compose V2 and WSL Integration in Dokter D
 
 1. Clone the web-ui repo: `git clone https://github.com/hashtopolis/web-ui.git`
 1. `cd web-ui`
-1. Build the web-ui repo and tag it `docker build . -t hashtopolis-web-ui:latest`
+1. Build the web-ui repo and tag it `docker build . -t hashtopolis/frontend:latest`
 1. Move one directory back `cd ..`
 1. Clone the server repo: `git clone https://github.com/hashtopolis/server.git`
 1. `cd server`
@@ -37,7 +37,7 @@ When using WSL2, please enable Docker Compose V2 and WSL Integration in Dokter D
    1. Check output of `file docker-entrypoint.sh` is should output: 'docker-entrypoint.sh: Bourne-Again shell script, ASCII text executable'
 1. Copy the env.example and edit the values to your likings `cp env.example .env`
    1. Optional: if you want to test the new API and new UI, set the `HASHTOPOLIS_APIV2_ENABLE` to `1` inside the `.env` file. **NOTE: The APIv2 and UIv2 are a technical preview. Currently when enable everyone through the new API will be fully admin!**
-1. Build the server docker image `docker compose build`
+1. Build the server docker image `docker build -t hashtopolis/backend:latet --target hashtopolis-server-prod`
 1. Start everything `docker compose up`
 1. Access the Hashtopolis UI through: http://127.0.0.1:8080 and the new Hashtopolis UI through http://127.0.0.1:4200 using the credentials (user=admin, password=hashtopolis)
 
