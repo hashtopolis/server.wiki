@@ -32,69 +32,26 @@ You can reuse your old database server or also migrate the database to a docker 
   * files
   * import
   * log
-4. Git clone server repo into a new folder
-4. Edit the docker-compose file:
+4. Download the docker compose file: `wget https://raw.githubusercontent.com/hashtopolis/server/master/docker-compose.yml`
+5. Edit the docker compose file
 
 ```
-version: '3.7'
-services:
+...
   hashtopolis-server:
-    container_name: hashtopolis-server
-    build:
-      context: .
-      target: hashtopolis-server-prod
-    restart: always
+...
     volumes:
       - <path to where you want to store your hashtopolis files>:/usr/local/share/hashtopolis:Z
-    environment:
-      HASHTOPOLIS_DB_USER: $MYSQL_USER
-      HASHTOPOLIS_DB_PASS: $MYSQL_PASSWORD
-      HASHTOPOLIS_DB_HOST: $HASHTOPOLIS_DB_HOST
-      HASHTOPOLIS_DB_DATABASE: $MYSQL_DATABASE
-      HASHTOPOLIS_ADMIN_USER: $HASHTOPOLIS_ADMIN_USER
-      HASHTOPOLIS_ADMIN_PASSWORD: $HASHTOPOLIS_ADMIN_PASSWORD
-    depends_on:
-      - db
-    ports:
-      - 8080:80
   db:
-    container_name: db
-    image: mysql:5.7
-    restart: always
+   ...
     volumes:
-      - db:/var/lib/mysql
-    environment:
-      MYSQL_ROOT_PASSWORD: $MYSQL_ROOT_PASS
-      MYSQL_DATABASE: $MYSQL_DATABASE
-      MYSQL_USER: $MYSQL_USER
-      MYSQL_PASSWORD: $MYSQL_PASSWORD
-  hashtopolis-web-ui:
-    container_name: hashtopolis-web-ui
-    image: hashtopolis-web-ui:latest
-    restart: always
-    depends_on:
-      - hashtopolis-server
-    ports:
-      - 4200:4200
-volumes:
-  db:
+      - <path to where you want to store the database volume>:/var/lib/mysql
+...
 ```
 
-Copy env.example to `.env` in the root of the cloned folder:
-
-```
-MYSQL_ROOT_PASS=<password for the root user of the database container
-MYSQL_DATABASE=<database name to be used in hashtopolis>
-MYSQL_USER=<database user used for hashtopolis)
-MYSQL_PASSWORD=<password user for the database user>
-
-HASHTOPOLIS_ADMIN_USER=admin
-HASHTOPOLIS_ADMIN_PASSWORD=hashtopolis
-HASHTOPOLIS_DB_HOST=db
-```
-
-The HASHTOPOLIS_ADMIN_USER is only used during setup time and once you import the database backup will be replaced with your old data.
-
+1. `wget https://raw.githubusercontent.com/hashtopolis/server/master/env.example -O .env`
+2. Edit the .env file and change the settings to your likings nano .env
+   - Optional: if you want to test the new API and new UI, set the HASHTOPOLIS_APIV2_ENABLE to 1 inside the .env file. NOTE: The APIv2 and UIv2 are a technical preview. Currently when enable everyone through the new API will be fully admin!
+   - The HASHTOPOLIS_ADMIN_USER is only used during setup time and once you import the database backup will be replaced with your old data.
 2. Copy the files, import, and log to the new location you refered to in the docker-compose file.
 3. In the same folder create a `config` folder: `mkdir config`
 2. Start the docker container `docker compose up`
