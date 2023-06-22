@@ -1,4 +1,32 @@
-# Cycle 1-3 update (Q1)
+# Q2 update 🚀 
+As discussed in `Future of Hashtopolis` we have been working on a new API and a new UI. With this post we provide an update on the development of this.
+
+## 0.14.0 release
+Two weeks ago we have release version 0.14.0. 🥳 
+
+### Docker install
+The new install method for Hashtopolis is Docker. Please refer to the wiki for the new install instructions. https://github.com/hashtopolis/server/wiki/Installation
+
+And for upgrading please use https://github.com/hashtopolis/server/wiki/Migration-Update
+
+### Technical Preview of new API and new UI
+The release 0.14.0 also comes with a technical preview (or 'beta') of the new API and the new UI! Use the new installation instructions to play around with it! We are looking forward to your feedback!
+
+Please note that the new API/UI are not enabled by default. Simply because they are still only a technical preview. Please read the installation instruction on how to enable them
+
+## Q3 planning
+The upcoming month will be devoted to finishing the new UI and API, but also implementing your feedback. So please drop by on the Discord!
+
+The main features we are working on:
+ - Implementing all missing calls
+ - Implementing permissions
+ - Making everything as dynamic as possible
+
+Our current planning is to release a release candidate by the end of Q3.
+
+***
+
+# Q1 update
 As discussed in `Future of Hashtopolis` we have been working on a new API and a new UI. With this post we provide an update on the development of this.
 
 ## 0.13.1 release
