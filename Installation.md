@@ -41,6 +41,18 @@ When using WSL2, please enable Docker Compose V2 and WSL Integration in Dokter D
 1. Start everything `docker compose up`
 1. Access the Hashtopolis UI through: http://127.0.0.1:8080 and the new Hashtopolis UI through http://127.0.0.1:4200 using the credentials (user=admin, password=hashtopolis)
 
+### Air-gapped or offline network
+If you are running Hashtopolis in an offline network or in an air-gapped network. On a machine with internet access you can either download the image directly from the docker hub or build it yourself.
+
+- `docker pull hashtopolis/backend:latest`
+- `docker pull hashtopolis/frontend:latest`
+- `docker save hashtopolis/backend:latest --output hashtopolis-backend.tar`
+- `docker save hashtopolis/frontend:latest --output hashtopolis-frontend.tar`
+- Next, transfer both file to your Hashtopolis server and import them using the following commands
+- `docker load --input hashtopolis-backend.tar`
+- `docker load --input hashtopolis-frontend.tar`
+- Continue with the normal docker installation steps found above
+
 ## Without Docker
 
 **This method is not supported and only here to give some guidance. The recommended way to deploy Hashtopolis, from version 0.14.0 and up, is to use Docker.**
