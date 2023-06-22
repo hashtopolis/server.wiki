@@ -2,10 +2,10 @@
 As discussed in `Future of Hashtopolis` we have been working on a new API and a new UI. With this post we provide an update on the development of this.
 
 ## 0.14.0 release
-Two weeks ago we have release version 0.14.0. 🥳 
+Two weeks ago we have released version 0.14.0. 🥳 
 
 ### Docker install
-The new install method for Hashtopolis is Docker. Please refer to the wiki for the new install instructions. https://github.com/hashtopolis/server/wiki/Installation
+The new install method for Hashtopolis is Docker. Please refer to the wiki for the new install instructions: https://github.com/hashtopolis/server/wiki/Installation
 
 And for upgrading please use https://github.com/hashtopolis/server/wiki/Migration-Update
 
@@ -15,10 +15,10 @@ https://hub.docker.com/u/hashtopolis
 ### Technical Preview of new API and new UI
 The release 0.14.0 also comes with a technical preview (or 'beta') of the new API and the new UI! Use the new installation instructions to play around with it! We are looking forward to your feedback!
 
-Please note that the new API/UI are not enabled by default. Simply because they are still only a technical preview. Please read the installation instruction on how to enable them
+Please note that the new API/UI are not enabled by default. Simply because they are still only a technical preview. Please read the installation instruction on how to enable them.
 
 ## Q3 planning
-The upcoming month will be devoted to finishing the new UI and API, but also implementing your feedback. So please drop by on the Discord!
+The upcoming month will be devoted to finishing the new UI and API, but also implementing your feedback. So please drop by on the [Discord Server](https://discord.gg/S2NTxbz)!
 
 The main features we are working on:
  - Implementing all missing calls
