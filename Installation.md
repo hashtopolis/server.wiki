@@ -43,7 +43,7 @@ When using WSL2, please enable Docker Compose V2 and WSL Integration in Dokter D
 
 ## Without Docker
 
-**This method is not supported and only here to give some guidance. It recommended way to deploy Hashtopolis from version 0.14.0 is to use Docker.**
+**This method is not supported and only here to give some guidance. The recommended way to deploy Hashtopolis, from version 0.14.0 and up, is to use Docker.**
 
 OS Ubuntu 22.04
 
