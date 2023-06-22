@@ -9,6 +9,9 @@ The new install method for Hashtopolis is Docker. Please refer to the wiki for t
 
 And for upgrading please use https://github.com/hashtopolis/server/wiki/Migration-Update
 
+Official docker images can now be found at:
+https://hub.docker.com/u/hashtopolis
+
 ### Technical Preview of new API and new UI
 The release 0.14.0 also comes with a technical preview (or 'beta') of the new API and the new UI! Use the new installation instructions to play around with it! We are looking forward to your feedback!
 
