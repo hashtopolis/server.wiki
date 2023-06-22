@@ -99,7 +99,7 @@ KeepAliveTimeout 10
 
 Download the release bundle from: https://github.com/hashtopolis/server/releases
 
-`wget https://github.com/hashtopolis/server/archive/refs/tags/v0.14.0.zip -O server-0.14.0.zip`
+`wget https://github.com/hashtopolis/server/archive/refs/tags/vx.x.x.zip -O server-x.x.x.zip`
 
 Unzip the release zip
 
