@@ -1,6 +1,6 @@
 ## Overview
 
-This guide explains how to completely remove a Hashtolopis system wich had been installed using Docker, including removing files, database and network. 
+This guide explains how to completely remove a Hashtolopis system which had been installed using Docker, including removing files, database and network. 
 
 ### Before you start
 
