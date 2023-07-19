@@ -19,6 +19,7 @@ In this manual and in Hashtopolis itself, we use several terms. So let's make th
 ### Server
 
 - [[Installation]]
+- [[Uninstall]]
 
 If you want to migrate/upgrade from an old Hashtopolis installation, see here: [[Migration/Update]]
 
