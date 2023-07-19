@@ -4,7 +4,7 @@ This guide explains how to completely remove a Hashtolopis system wich had been 
 
 ### Before you start
 
-If you simply want to update version and you want to keep Database, Files and Network, just delete the respective lines on the script below. 
+If you simply want to update version and wish to keep Database, Files and Network, just delete the respective lines on the script below. 
 
 ### Steps
 
