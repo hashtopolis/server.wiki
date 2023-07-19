@@ -4,7 +4,7 @@ This guide explains how to completely remove a Hashtolopis system which had been
 
 ### Before you start
 
-If you simply want to update version and wish to keep Database, Files and Network, just delete the respective lines on the script below. 
+If you simply want to update version and wish to keep Database, Files and Network, just customize the script below.
 
 ### Steps
 
@@ -16,12 +16,13 @@ If you simply want to update version and wish to keep Database, Files and Networ
 ```
 #!/usr/bin/env bash
 #
-CONTAINER_NAME="hashtopolis-backend"
+CONTAINER_NAME="hashtopolis"
 DB_NAME="db"
-IMAGE_NAME="dev_hashtopolis-backend"
-VOLUME_NAME="dev_db"
-VOLUME_DB_NAME="dev_hashtopolis"
-NETWORK_NAME="dev_default"
+IMAGE_BACKEND_NAME="hashtopolis/backend"
+IMAGE_FRONTEND_NAME="hashtopolis/frontend"
+VOLUME_NAME="server_hashtopolis"
+VOLUME_DB_NAME="server_db"
+NETWORK_NAME="server_default"
 
 # 1 - Stop and remove running app container(s)
 docker ps -q --no-trunc --filter "name=$CONTAINER_NAME" | xargs -r docker stop
@@ -33,7 +34,8 @@ docker ps -a -q --filter "name=$DB_NAME" | xargs -r docker rm
 docker volume ls --filter "name=$VOLUME_NAME" | xargs -r docker volume rm --force
 docker volume ls --filter "name=$VOLUME_DB_NAME" | xargs -r docker volume rm --force
 # 4 - Remove image
-docker image rmi "$IMAGE_NAME"
+docker image rmi "$IMAGE_BACKEND_NAME"
+docker image rmi "$IMAGE_FRONTEND_NAME"
 # 5 - Remove Network
 docker network ls -q --no-trunc --filter "name=$NETWORK_NAME" | xargs -r docker network rm --force
 # 6 - Prune container and volume
