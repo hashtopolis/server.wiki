@@ -15,7 +15,7 @@ If you simply want to update version and wish to keep Database, Files and Networ
 ### Script Uninstall
 ```
 #!/usr/bin/env bash
-#
+
 CONTAINER_NAME="hashtopolis"
 DB_NAME="db"
 IMAGE_BACKEND_NAME="hashtopolis/backend"
