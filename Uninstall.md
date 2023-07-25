@@ -9,7 +9,7 @@ If you simply want to update version and wish to keep Database, Files and Networ
 ### Steps
 
 1. Go to your project or preferred location and create a file `touch uninstaller.sh`, then `nano uninstaller.sh` and paste the script below
-2. Run the script `sh uninstaller.sh`
+2. Run the script `bash uninstaller.sh`
 3. Done
 
 ### Script Uninstall
