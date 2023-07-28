@@ -54,7 +54,7 @@ You can reuse your old database server or also migrate the database to a docker 
 3. In the same folder create a `config` folder: `mkdir /usr/local/share/hashtopolis/config`
 2. Start the docker container `docker compose up`
 3. To migrate the data, first copy the database backup towards the server: `docker cp hashtopolis-backup.sql hashtopolis-backend:/var/www/`
-4. Login on the container: `docker exec -it hashtopolis-backend /bin/bash`
+4. Login on the container: `docker exec -it -u root hashtopolis-backend /bin/bash`
 5. Import the data: `mysql -u root -h db -Dhashtopolis -p < /var/www/hashtopolis-backup.sql`
   - If you get errors like `Unknown collation: ‘utf8mb4_0900_ai_ci’` run the following two commands: `sed -i 's/utf8mb4_0900_ai_ci/utf8_general_ci/g' /var/www/hashtopolis-backup.sql && sed -i 's/CHARSET=utf8mb4/CHARSET=utf8/g' /var/www/hashtopolis-backup.sql`
 6. Exit the container
