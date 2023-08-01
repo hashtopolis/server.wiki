@@ -25,7 +25,7 @@ When using WSL2, please enable Docker Compose V2 and WSL Integration in Dokter D
 
 1. Clone the web-ui repo: `git clone https://github.com/hashtopolis/web-ui.git`
 1. `cd web-ui`
-1. Build the web-ui repo and tag it `docker build . -t hashtopolis/frontend:latest`
+1. Build the web-ui repo and tag it `docker build -t hashtopolis/frontend:latest --target hashtopolis-web-ui-prod .`
 1. Move one directory back `cd ..`
 1. Clone the server repo: `git clone https://github.com/hashtopolis/server.git`
 1. `cd server`
@@ -40,6 +40,13 @@ When using WSL2, please enable Docker Compose V2 and WSL Integration in Dokter D
 1. Build the server docker image `docker build . -t hashtopolis/backend:latest --target hashtopolis-server-prod`
 1. Start everything `docker compose up`
 1. Access the Hashtopolis UI through: http://127.0.0.1:8080 and the new Hashtopolis UI through http://127.0.0.1:4200 using the credentials (user=admin, password=hashtopolis)
+
+### Building behind an TLS-inspection/IDS firewall
+ - First source environmental variables (see .devcontainer/.env.sample for inspiration)
+   - `source .devcontainer/.env`
+ - Build container with arguments
+   - `export CONTAINER_USER_CMD_PRE CONTAINER_USER_CMD_POST`
+   - `docker build --build-arg CONTAINER_USER_CMD_PRE --build-arg CONTAINER_USER_CMD_POST <regular build command>`
 
 ### Air-gapped or offline network
 If you are running Hashtopolis in an offline network or in an air-gapped network. On a machine with internet access you can either download the image directly from the docker hub or build it yourself.
