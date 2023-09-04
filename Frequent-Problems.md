@@ -119,7 +119,6 @@ mysql> ALTER TABLE Agent CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_a
 
 # Next set the default collation:
 mysql> ALTER DATABASE hashtopolis CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
-```
 
 # Check if settings are applied:
 
