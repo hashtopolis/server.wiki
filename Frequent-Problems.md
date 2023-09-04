@@ -37,19 +37,6 @@ switch(PHP_INT_SIZE) {
         echo 'PHP_INT_SIZE is ' . PHP_INT_SIZE;
 }
 ```
-
-### I get "Fatal Error ! Database connection failed" during the install process
-
-Ensure your mysql server is running and listening.
-Ensure the mysql and mcrypt PHP modules are installed and enabled in the php.ini
-
-Example:
-```
-extension=pdo_mysql.so
-extension=mcrypt.so
-extension=mysqli.so
-```
-
 ### Hashes containing colons are not handled correctly
 
 Hashes like for example NetNTLMv2 contain multiple colons inside the hash. In this case it should not get separated into hash/salt as this would make it impossible to crack and successfully submit back to the server.
@@ -57,9 +44,96 @@ In this case you need to set a different separator than the colon when creating 
 
 For further details, read [this issue](https://github.com/s3inlc/hashtopussy/issues/323)
 
-### I cannot increase max hash length over 1024 chars
+### I cannot increase max hash length over xxx chars
 
-On the server config the max hash/plain length can be extended. Depending on your MySQL configuration the server does not allow you to go over 1024 chars. To avoid this you need to take care about the InnoDB key length configuration, but the exact required configuration is unknown yet.
+On the server config the max hash/plain length can be extended. Depending on your MySQL configuration the server does not allow you to go over xxx chars. To avoid this you need to take care about the InnoDB key length configuration, but the exact required configuration is unknown yet.
+
+### General error: 1366 Incorrect string value
+Either when an agent submits a crack with a non ascii character or when you add a non ascii character to any input field you might receive the following error:
+
+```
+PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000]: General error: 1366 Incorrect string value: '\\xD0\\xB9\\xD1\\x86\\xD1\\x83...' for column 'attackCmd' at row 1 in /var/www/html/src/dba/AbstractModelFactory.class.php:115\nStack trace:\n#0 /var/www/html/src/dba/AbstractModelFactory.class.php(115): PDOStatement->execute()\n#1 /var/www/html/src/dba/models/TaskFactory.class.php(80): DBA\\AbstractModelFactory->save()\n#2 /var/www/html/src/inc/handlers/TaskHandler.class.php(328): DBA\\TaskFactory->save()\n#3 /var/www/html/src/inc/handlers/TaskHandler.class.php(90): TaskHandler->create()\n#4 /var/www/html/src/tasks.php(30): TaskHandler->handle()\n#5 {main}\n  thrown in /var/www/html/src/dba/AbstractModelFactory.class.php on line 115, referer: http://127.0.0.1:8080/tasks.php?new=true
+```
+
+This is caused by the mysql database settings. Login to the database using the following commands:
+
+```
+docker exec -it db /bin/bash
+# Inside the docker container
+mysql -p -Dhashtopolis
+# Login using the root password
+
+mysql> SHOW TABLE STATUS LIKE 'Task';
++------+--------+---------+------------+------+----------------+-------------+-----------------+--------------+-----------+----------------+---------------------+-------------+------------+-------------------+----------+----------------+---------+
+| Name | Engine | Version | Row_format | Rows | Avg_row_length | Data_length | Max_data_length | Index_length | Data_free | Auto_increment | Create_time         | Update_time | Check_time | Collation         | Checksum | Create_options | Comment |
++------+--------+---------+------------+------+----------------+-------------+-----------------+--------------+-----------+----------------+---------------------+-------------+------------+-------------------+----------+----------------+---------+
+| Task | InnoDB |      10 | Dynamic    |    0 |              0 |       16384 |               0 |        49152 |
+0 |              2 | 2023-09-02 11:06:53 | NULL        | NULL       | latin1_swedish_ci |     NULL |                |         |
++------+--------+---------+------------+------+----------------+-------------+-----------------+--------------+-----------+----------------+---------------------+-------------+------------+-------------------+----------+----------------+---------+
+1 row in set (0.00 sec)
+```
+
+In the command above you can see that the Collation is set to: `latin1_swedish_ci`. This collation doesn't support some UTF8 characters and that is cause of the error.
+
+To resolve this issue:
+ - Make sure your database is running mysql 8.0
+ - Set the collation of all data to the right collation.
+
+```
+docker compose down
+
+nano docker-compose.yml # Change mysql:5.7 to mysql:8.0
+...
+  db:
+    container_name: db
+    image: mysql:8.0
+    restart: always
+...
+docker compose up
+
+docker exec -it db /bin/bash
+# Inside the docker container
+mysql -p -Dhashtopolis
+# Login using the root password
+
+mysql> SELECT CONCAT("ALTER TABLE ", TABLE_NAME, " CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;") AS    SQLStatementsToRun
+FROM INFORMATION_SCHEMA.TABLES
+WHERE TABLE_SCHEMA="hashtopolis"
+AND TABLE_TYPE="BASE TABLE";
++----------------------------------------------------------------------------------------------+
+| SQLStatementsToRun                                                                           |
++----------------------------------------------------------------------------------------------+
+| ALTER TABLE AccessGroup CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;         |
+| ALTER TABLE AccessGroupAgent CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;    |
+| ALTER TABLE AccessGroupUser CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;     |
+| ALTER TABLE Agent CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;               |
+...
+
+# Copy the generated commands and run those commands
+
+mysql> ALTER TABLE AccessGroup CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+mysql> ALTER TABLE AccessGroupAgent CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+mysql> ALTER TABLE AccessGroupUser CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+mysql> ALTER TABLE Agent CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+...
+
+# Next set the default collation:
+mysql> ALTER DATABASE hashtopolis CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+```
+
+# Check if settings are applied:
+
+mysql> SHOW TABLE STATUS LIKE 'Task';
++------+--------+---------+------------+------+----------------+-------------+-----------------+--------------+-----------+----------------+---------------------+-------------+------------+-------------------+----------+----------------+---------+
+| Name | Engine | Version | Row_format | Rows | Avg_row_length | Data_length | Max_data_length | Index_length | Data_free | Auto_increment | Create_time         | Update_time | Check_time | Collation         | Checksum | Create_options | Comment |
++------+--------+---------+------------+------+----------------+-------------+-----------------+--------------+-----------+----------------+---------------------+-------------+------------+-------------------+----------+----------------+---------+
+| Task | InnoDB |      10 | Dynamic    |    0 |              0 |       16384 |               0 |        49152 |
+0 |              2 | 2023-09-02 11:06:53 | NULL        | NULL       | utf8mb4_0900_ai_ci |     NULL |                |         |
++------+--------+---------+------------+------+----------------+-------------+-----------------+--------------+-----------+----------------+---------------------+-------------+------------+-------------------+----------+----------------+---------+
+1 row in set (0.00 sec)
+```
+
+This should now display `utf8mb4_0900_ai_ci` instead of `latin1_swedish_ci`
 
 ### hashcat64.osx is not found
 
