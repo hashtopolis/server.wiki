@@ -134,6 +134,57 @@ mysql> SHOW TABLE STATUS LIKE 'Task';
 
 This should now display `utf8mb4_0900_ai_ci` instead of `latin1_swedish_ci`
 
+### Backend log full with "mysql_native_password is deprecated and will be removed in a future release. Please use caching_sha2_password instead"
+
+Example log in the backend:
+```
+[Warning] [MY-013360] [Server] Plugin mysql_native_password reported: ''mysql_native_password' is deprecated and will be removed in a future release. Please use caching_sha2_password instead'
+```
+
+This is probably because you have upgraded an old database (for example running MySQL 5.7) to a new version of MySQL. You see to set the authentication plugin to the new standard.
+
+Login into the database and set the authentication plugin for the user hashtopolis:
+
+```
+docker exec -it db /bin/bash
+# Inside the docker container
+mysql -p -Dhashtopolis
+# Login using the root password
+
+# Check the auth plugin for the hashtopolis user:
+mysql> select Host,User,plugin from mysql.user;
++-----------+------------------+-----------------------+
+| Host      | User             | plugin                |
++-----------+------------------+-----------------------+
+| %         | hashtopolis      | mysql_native_password |
+| %         | root             | mysql_native_password |
+| localhost | mysql.infoschema | caching_sha2_password |
+| localhost | mysql.session    | mysql_native_password |
+| localhost | mysql.sys        | mysql_native_password |
+| localhost | root             | mysql_native_password |
++-----------+------------------+-----------------------+
+
+# Now set the password again using the new auth plugin:
+mysql> ALTER USER 'hashtopolis'@'%' IDENTIFIED WITH caching_sha2_password BY '<password>';
+
+# Check if the change is applied:
+mysql> select Host,User,plugin from mysql.user;
++-----------+------------------+-----------------------+
+| Host      | User             | plugin                |
++-----------+------------------+-----------------------+
+| %         | hashtopolis      | caching_sha2_password |
+| %         | root             | mysql_native_password |
+| localhost | mysql.infoschema | caching_sha2_password |
+| localhost | mysql.session    | mysql_native_password |
+| localhost | mysql.sys        | mysql_native_password |
+| localhost | root             | mysql_native_password |
++-----------+------------------+-----------------------+
+6 rows in set (0.00 sec)
+
+```
+
+Now the log entries should not appear anymore.
+
 ### hashcat64.osx is not found
 
 Hashcat.net only offers directly downloadable binaries for Windows and Linux. If you want to use it for OS X you need to download the sources, build it with make, call the built file `hashcat64.osx` and add it to the hashcat 7z archive. This archive should then be hosted somewhere for the clients to download and this url must be configured for the cracker binary.
