@@ -12,10 +12,21 @@
 - [ ] rebuild doc pdfs, `pdflatex protocol.tex` and `pdflatex user-api.tex` (if needed)
 - [ ] update src/inc/info.php to new version number
 - [ ] release server
-- [ ] `export version=<vX.X.X>` `docker pull hashtopolis/backend:$version` && `docker tag hashtopolis/backend:$version hashtopolis/backend:latest`
-- [ ] `docker pull hashtopolis/frontend:$version` && `docker tag hashtopolis/frontend:$version hashtopolis/frontend:latest`
+- [ ] docker release, see below
 - [ ] communicate release
 
+### Docker release
+```
+export version=v0.14.1
+
+docker pull hashtopolis/backend:$version
+docker tag hashtopolis/backend:$version hashtopolis/backend:latest
+docker push hashtopolis/backend:latest
+
+docker pull hashtopolis/frontend:$version
+docker tag hashtopolis/frontend:$version hashtopolis/frontend:latest
+docker push hashtopolis/frontend:latest
+```
 
 
 ## Post Release
