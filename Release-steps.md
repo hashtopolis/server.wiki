@@ -12,8 +12,8 @@
 - [ ] rebuild doc pdfs, `pdflatex protocol.tex` and `pdflatex user-api.tex` (if needed)
 - [ ] update src/inc/info.php to new version number
 - [ ] release server
-- [ ] build docker image server, tag latest, tag version and push both
-- [ ] build docker image web-ui, tag latest, tag version and push both
+- [ ] `export version=<vX.X.X>` `docker pull hashtopolis/backend:$version` && `docker tag hashtopolis/backend:$version hashtopolis/backend:latest`
+- [ ] `docker pull hashtopolis/frontend:$version` && `docker tag hashtopolis/frontend:$version hashtopolis/backend:frontend`
 - [ ] communicate release
 
 
