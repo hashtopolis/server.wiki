@@ -13,7 +13,7 @@
 - [ ] update src/inc/info.php to new version number
 - [ ] release server
 - [ ] `export version=<vX.X.X>` `docker pull hashtopolis/backend:$version` && `docker tag hashtopolis/backend:$version hashtopolis/backend:latest`
-- [ ] `docker pull hashtopolis/frontend:$version` && `docker tag hashtopolis/frontend:$version hashtopolis/backend:frontend`
+- [ ] `docker pull hashtopolis/frontend:$version` && `docker tag hashtopolis/frontend:$version hashtopolis/frontend:latest`
 - [ ] communicate release
 
 
