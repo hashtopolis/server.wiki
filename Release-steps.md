@@ -15,7 +15,14 @@
 - [ ] docker release, see below
 - [ ] communicate release
 
-### Docker release
+## Post Release
+
+- [ ] add release commit to ci/HashtopolisTest.class.php
+- [ ] clean up built entries on archive with wrong version numbers
+- [ ] update the HEAD files of agent and server under the stable update track
+
+
+## Docker release
 ```
 export version=v0.14.1
 
@@ -29,15 +36,7 @@ docker push hashtopolis/frontend:latest
 ```
 
 
-## Post Release
-
-- [ ] add release commit to ci/HashtopolisTest.class.php
-- [ ] clean up built entries on archive with wrong version numbers
-- [ ] update the HEAD files of agent and server under the stable update track
-
-
-
-### Hashcat Modes Diff
+## Hashcat Modes Diff
 
 Take the sql entries and put into `dbmodes`. Take the hashcat wiki output and put it into `hcmodes`.
 
@@ -45,19 +44,5 @@ Take the sql entries and put into `dbmodes`. Take the hashcat wiki output and pu
 cat dbmodes | grep -Eo '\([0-9]+,' | tr -d '(,' > dbmodes.num
 cat hcmodes | cut -d'|' -f 1 | tr -d ' ' | sort -n > hcmodes.num
 comm -32 hcmodes.num dbmodes.num | tee diff
-```
-
-### Build, Tag and Push
-
-```
-cd server/
-docker build -t hashtopolis/backend:latest -t hashtopolis/backend:<version> .
-docker push hashtopolis/backend:latest
-docker push hashtopolis/backend:<version>
-
-cd web-ui/
-docker build -t hashtopolis/frontend:latest -t hashtopolis/frontend:<version> .
-docker push hashtopolis/frontend:latest
-docker push hashtopolis/frontend:<version>
 ```
 
