@@ -1,5 +1,5 @@
 ## CPU
-Since most processing is done on the clients, you only need enough CPU to comfortably run Apache, MySQL, and optionally Docker. So just about any relatively modern CPU should be fine.
+Since most processing is done on the clients, you only need enough CPU to comfortably run Apache, MySQL, and inside Docker. So just about any relatively modern CPU should be fine.
 
 ## RAM
 RAM requirements depend on the size (number of clients) of the cluster - more chunks/hashes require more memory. Starting with 4GB is recommended, to provide enough RAM for clusters and for the server components.
