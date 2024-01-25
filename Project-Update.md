@@ -1,3 +1,22 @@
+# 2023 Q3-Q4 progress 😔
+As discussed in `Future of Hashtopolis` we have been working on a new API and a new UI. With this post we provide an update on the development of this.
+
+## Switch to Angular Material
+We have working hard over the last few months to get a release candidate out there. After the previews we were running into a lot of problems with the new UI. To simplify the development we switched from a custom collection of angular components to a large angular component library: material. This improved the consistency of the code and design, however required us to rewrite all tables and forms. This is almost done.
+
+With that you can see the new UI getting more and more stable, but simply put: it is just not ready yet.
+
+## Resources
+You probably noticed that we are less active, that is simple because almost all of us have limited time available for the moment. This is caused by personal priorities being changed, the unlucky part is that that happend to almost all of us at the same time. So for the next few weeks/months there will be limited activity at the repo.
+
+## Planning
+Because of the limited resources, it is very hard to give an estimate when the first release candidate of the new UI/API will be available. Don't expect it this Q, maybe Q2?
+
+## Contribute
+If you have some time available, contributions are very welcome for the new UI! Play around with it, if you find a bug, create a pull request fixing the bug!
+
+***
+
 # Q2 update 🚀 
 As discussed in `Future of Hashtopolis` we have been working on a new API and a new UI. With this post we provide an update on the development of this.
 
