@@ -1,4 +1,4 @@
-# 2023 Q3-Q4 progress 😔
+# 2023 Q3-Q4 progress ⏳🙄
 As discussed in `Future of Hashtopolis` we have been working on a new API and a new UI. With this post we provide an update on the development of this.
 
 ## Switch to Angular Material
