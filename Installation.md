@@ -15,9 +15,15 @@ Requirements:
 1. `wget https://raw.githubusercontent.com/hashtopolis/server/master/docker-compose.yml`
 1. `wget https://raw.githubusercontent.com/hashtopolis/server/master/env.example -O .env`
 1. Edit the `.env` file and change the settings to your likings `nano .env`
-   1. Optional: if you want to test the new API and new UI, set the `HASHTOPOLIS_APIV2_ENABLE` to `1` inside the `.env` file. **NOTE: The APIv2 and UIv2 are a technical preview. Currently when enable everyone through the new API will be fully admin!**
 1. `docker compose up`
-1. Access the Hashtopolis UI through: http://127.0.0.1:8080 and the new Hashtopolis UI through http://127.0.0.1:4200 using the credentials (user=admin, password=hashtopolis)
+1. Access the Hashtopolis UI through: http://127.0.0.1:8080 using the credentials (user=admin, password=hashtopolis)
+
+### Technical preview
+If you want to play around with a preview of the UI, you can enable 'version 2' of the API.
+1. Stop your containers
+1. set the `HASHTOPOLIS_APIV2_ENABLE` to `1` inside the `.env` file.
+1. docker compose up
+1. Access the technical preview via: http://127.0.0.1:4200 using the credentials (user=admin, password=hashtopolis)
 
 ### Build it yourself
 
