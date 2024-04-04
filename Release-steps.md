@@ -11,6 +11,7 @@
 - [ ] adjust server release notes (changelog.md)
 - [ ] rebuild doc pdfs, `pdflatex protocol.tex` and `pdflatex user-api.tex` (if needed)
 - [ ] update src/inc/info.php to new version number
+- [ ] Is dev in sync with the new master?
 - [ ] release server
 - [ ] docker release, see below
 - [ ] communicate release
