@@ -13,6 +13,8 @@
 - [ ] update src/inc/info.php to new version number
 - [ ] Is dev in sync with the new master?
 - [ ] release server
+- [ ] Update version of web-ui in src/config/default/app/main.ts
+- [ ] release web-ui
 - [ ] docker release, see below
 - [ ] communicate release
 
