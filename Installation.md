@@ -1,240 +1,134 @@
-# Setup
+This guide details installing Hashtopolis using Docker, the recommended method since version 0.14.0. Docker offers a faster, more consistent setup process.
 
-## Docker Setup
+Instructions for installing the bundled version can still be found on the [Install without Docker](Install-without-Docker) page. However, please be aware that this method is not officially supported.
 
-With the release of version 0.14.0 the default installation method for Hashtopolis has been changed from using the bundled version to using Docker images. The official Docker images are published at: https://hub.docker.com/u/hashtopolis
+# Requirements
 
-Requirements:
 * Instructions tested on Ubuntu 22.04 & Windows 11 (WSL2)
 * Install docker, https://docs.docker.com/engine/install/ubuntu/ or https://docs.docker.com/desktop/install/windows-install/
 * Install docker compose v2 https://docs.docker.com/compose/install/linux/#install-using-the-repository
 
-### Using Docker hub
+> When using WSL2, please enable Docker Compose V2 and WSL Integration in Docker Desktop.
 
-1. Create a folder `mkdir hashtopolis` and change into the folder `cd hashtopolis`
-1. `wget https://raw.githubusercontent.com/hashtopolis/server/master/docker-compose.yml`
-1. `wget https://raw.githubusercontent.com/hashtopolis/server/master/env.example -O .env`
-1. Edit the `.env` file and change the settings to your likings `nano .env`
-1. `docker compose up`
+# Setup Hashtopolis
+## Using Docker hub
+The official Docker images can be found on Docker Hub at: https://hub.docker.com/u/hashtopolis. Two Docker images are needed to run Hashtopolis: hashtopolis/frontend (setting up the web user interface), and hashtopolis/backend (taking care of the Hashtopolis database). 
+
+A docker-compose file allowing to configure the docker containers for Hashtopolis is available in this repository.
+Here are the steps to follow to run Hashtopolis using that docker-compose file:
+
+1. Create a folder and change into the folder
+    ```bash
+    mkdir hashtopolis
+    cd hashtopolis
+    ```
+1. Download docker-compose.yml and env.example
+    ```bash
+    wget https://raw.githubusercontent.com/hashtopolis/server/master/docker-compose.yml
+    wget https://raw.githubusercontent.com/hashtopolis/server/master/env.example -O .env
+    ```
+1. Edit the `.env` file and change the settings to your likings.
+    ```bash
+    nano .env
+    ```
+1. Start the containers:
+    ```bash
+    docker compose up
+    ````
 1. Access the Hashtopolis UI through: http://127.0.0.1:8080 using the credentials (user=admin, password=hashtopolis)
+1. If you want to play around with a preview of the version 2 of the UI, consult the [New user interface technical preview](#New-user-interface-technical-preview) section.
 
-### Technical preview
-If you want to play around with a preview of the UI, you can enable 'version 2' of the API.
+## Build Hashtopolis images yourself
+Alternatively, the Docker images can be built from source following these steps.
+
+### Build frontend image
+1. Clone the Hashtopolis web-ui repository and cd into it. 
+   ```bash
+   git clone https://github.com/hashtopolis/web-ui.git
+   cd web-ui
+   ```
+
+1. Build the web-ui repo and tag it
+   ```bash
+   docker build -t hashtopolis/frontend:latest --target hashtopolis-web-ui-prod .
+   ```
+
+### Build backend image
+1. Move one directory back, clone the Hashtopolis server repository and cd into it:
+    ```bash
+    cd ..
+    git clone https://github.com/hashtopolis/server.git
+    cd server
+    ```
+
+1. (Optional) Check the output of `file docker-entrypoint.sh`. If it mentions 'with CRLF line terminators' your git checkout is converting line-ending on checkout, which is causing issues for files within the docker container. This is common behaviour for example within Windows (WSL) instances. To fix this:
+    ```bash   
+    git config core.eol lf
+    git config core.autocrlf input
+    git rm -rf --cached .
+    git reset --hard HEAD
+    ```
+   Check that `file docker-entrypoint.sh` correctly outputs: 'docker-entrypoint.sh: Bourne-Again shell script, ASCII text executable'
+
+1. Copy the env.example and edit the values to your likings
+    ```bash
+    cp env.example .env
+    nano .env
+    ```
+1. (Optional) If you want to test a preview of the version 2 of the UI, consult the [New user interface technical preview](#New-user-interface-technical-preview) section.
+1. Build the server docker image
+   ```bash
+   docker build . -t hashtopolis/backend:latest --target hashtopolis-server-prod
+   ```
+
+### Run and access Hashtopolis
+1. Start everything 
+   ```bash
+   docker compose up
+   ```
+1. Access the Hashtopolis UI through: http://127.0.0.1:8080. If you enabled the preview of the new Hashtopolis UI, you can access it through http://127.0.0.1:4200. The credentials of both UI are user=admin, password=hashtopolis by default. These values can be modified in the .env file.
+
+## Building behind an TLS-inspection/IDS firewall
+- First source environmental variables (see .devcontainer/.env.sample for inspiration)
+   ```bash
+   source .devcontainer/.env
+   ```
+- Build container with arguments (replace <regular build command> with the build parameters provided in the previous section)
+   ```bash
+   export CONTAINER_USER_CMD_PRE CONTAINER_USER_CMD_POST
+   docker build --build-arg CONTAINER_USER_CMD_PRE --build-arg CONTAINER_USER_CMD_POST <regular build command>
+   ```
+
+## Air-gapped or offline network
+If you are running Hashtopolis in an offline network or an air-gapped network, you will need to use a machine with internet access to either pull the images directly from the docker hub or build it yourself.
+
+Here are the commands to pull the images from Docker hub. To build the images from source, follow the instructions in the section related to building images.
+
+```bash
+docker pull hashtopolis/backend:latest
+docker pull hashtopolis/frontend:latest
+```
+
+The images can then be saved as .tar archives:
+
+```bash
+docker save hashtopolis/backend:latest --output hashtopolis-backend.tar
+docker save hashtopolis/frontend:latest --output hashtopolis-frontend.tar
+```
+
+Next, transfer both file to your Hashtopolis server and import them using the following commands
+```
+docker load --input hashtopolis-backend.tar
+docker load --input hashtopolis-frontend.tar
+```
+
+Continue with the normal docker installation steps found above
+
+# New user interface technical preview
+**NOTE: The APIv2 and UIv2 are a technical preview. Currently, when enabled, everyone through the new API will be fully admin!**
+
+To enable 'version 2' of the API:
 1. Stop your containers
 1. set the `HASHTOPOLIS_APIV2_ENABLE` to `1` inside the `.env` file.
 1. docker compose up
 1. Access the technical preview via: http://127.0.0.1:4200 using the credentials (user=admin, password=hashtopolis)
-
-### Build it yourself
-
-When using WSL2, please enable Docker Compose V2 and WSL Integration in Dokter Desktop
-
-1. Clone the web-ui repo: `git clone https://github.com/hashtopolis/web-ui.git`
-1. `cd web-ui`
-1. Build the web-ui repo and tag it `docker build -t hashtopolis/frontend:latest --target hashtopolis-web-ui-prod .`
-1. Move one directory back `cd ..`
-1. Clone the server repo: `git clone https://github.com/hashtopolis/server.git`
-1. `cd server`
-1. Optional: Check output of `file docker-entrypoint.sh` if it mentions 'with CRLF line terminators' your git checkout is converting line-ending on checkout, which is causing issues for files within the docker container. This is common behaviour for example within Windows (WSL) instances, to fix:
-   1. `git config core.eol lf`
-   1. `git config core.autocrlf input`
-   1. `git rm -rf --cached .`
-   1. `git reset --hard HEAD`
-   1. Check output of `file docker-entrypoint.sh` is should output: 'docker-entrypoint.sh: Bourne-Again shell script, ASCII text executable'
-1. Copy the env.example and edit the values to your likings `cp env.example .env`
-   1. Optional: if you want to test the new API and new UI, set the `HASHTOPOLIS_APIV2_ENABLE` to `1` inside the `.env` file. **NOTE: The APIv2 and UIv2 are a technical preview. Currently when enable everyone through the new API will be fully admin!**
-1. Build the server docker image `docker build . -t hashtopolis/backend:latest --target hashtopolis-server-prod`
-1. Start everything `docker compose up`
-1. Access the Hashtopolis UI through: http://127.0.0.1:8080 and the new Hashtopolis UI through http://127.0.0.1:4200 using the credentials (user=admin, password=hashtopolis)
-
-### Building behind an TLS-inspection/IDS firewall
- - First source environmental variables (see .devcontainer/.env.sample for inspiration)
-   - `source .devcontainer/.env`
- - Build container with arguments
-   - `export CONTAINER_USER_CMD_PRE CONTAINER_USER_CMD_POST`
-   - `docker build --build-arg CONTAINER_USER_CMD_PRE --build-arg CONTAINER_USER_CMD_POST <regular build command>`
-
-### Air-gapped or offline network
-If you are running Hashtopolis in an offline network or in an air-gapped network. On a machine with internet access you can either download the image directly from the docker hub or build it yourself.
-
-- `docker pull hashtopolis/backend:latest`
-- `docker pull hashtopolis/frontend:latest`
-- `docker save hashtopolis/backend:latest --output hashtopolis-backend.tar`
-- `docker save hashtopolis/frontend:latest --output hashtopolis-frontend.tar`
-- Next, transfer both file to your Hashtopolis server and import them using the following commands
-- `docker load --input hashtopolis-backend.tar`
-- `docker load --input hashtopolis-frontend.tar`
-- Continue with the normal docker installation steps found above
-
-## Without Docker
-
-**This method is not supported and only here to give some guidance. The recommended way to deploy Hashtopolis, from version 0.14.0 and up, is to use Docker.**
-
-OS Ubuntu 22.04
-
-### Install the requirements
-
-```
-sudo apt update && sudo apt upgrade
-sudo apt install mysql-server
-sudo apt install apache2
-sudo apt install libapache2-mod-php php-mysql php php-gd php-pear php-curl
-sudo apt install git unzip curl
-sudo a2enmod rewrite
-```
-
-Secure the mysql installation by running `mysql_secure_installation`
-
-
-### Setup database
-
-```
-sudo mysql 
-CREATE DATABASE hashtopolis;
-CREATE USER 'hashtopolis'@'localhost' IDENTIFIED BY '<PASSWORD HERE>';
-GRANT ALL PRIVILEGES ON hashtopolis.* TO 'hashtopolis'@'localhost' WITH GRANT OPTION;
-exit
-```
-
-### Configuration
-
-You may want to increase these PHP parameters to accommodate your intended usage.
-
-```
-sudo nano /etc/php/8.1/apache2/php.ini
-...
-memory_limit = ...
-upload_max_filesize = ...
-post_max_size = ...
-...
-```
-
-In order to leverage the usage of TCP sessions in the python client, the timeout of the server needs to be set to something higher than your status update time (5s by default) (in Apache2 the timeout is 5s by default). For Apache2 you need to add/modify following setting:
-
-```
-sudo nano /etc/apache2/apache2.conf
-...
-KeepAliveTimeout 10
-...
-```
-
-
-
-### Install Hashtopolis
-
-Download the release bundle from: https://github.com/hashtopolis/server/releases
-
-`wget https://github.com/hashtopolis/server/archive/refs/tags/vx.x.x.zip -O server-x.x.x.zip`
-
-Unzip the release zip
-
-```
-unzip server-x.x.x.zip
-sudo mv server-x.x.x/ /var/www/hashtopolis-backend
-
-curl -sS https://getcomposer.org/installer | php
-sudo mv composer.phar /usr/local/bin/composer
-sudo composer install --working-dir=/var/www/hashtopolis-backend
-```
-
-Point your Apache config towards your Hashtopolis instance
-
-```
-sudo nano /etc/apache2/sites-enabled/000-default.conf
-...
-    DocumentRoot /var/www/hashtopolis-backend/src
-...
-```
-
-Set the database password in a config file
-```
-sudo nano /var/www/hashtopolis-backend/src/inc/conf.php
-<?php
-//START CONFIG
-$CONN['user'] = 'hashtopolis';
-$CONN['pass'] = '<PASSWORD HERE>';
-$CONN['server'] = 'localhost';
-$CONN['db'] = 'hashtopolis';
-$CONN['port'] = '3306';
-
-$DIRECTORIES = [
-  "files" => "/var/www/hashtopolis-backend/files/",
-  "import" => "/var/www/hashtopolis-backend/import/",
-  "log" => "/var/www/hashtopolis-backend/log/",
-  "config" => "/var/www/hashtopolis-backend/config/",
-];
-//END CONFIG
-```
-
-Create the Hashtopolis user, setup database and fix permissions
-```
-sudo php -f /var/www/hashtopolis-backend/src/inc/load.php
-sudo chown -R www-data:www-data /var/www/hashtopolis-backend
-sudo systemctl restart apache2
-```
-
-All done! Access Hashtopolis via port 80: http://localhost/
-
-### New Angular web-ui
-
-**The new web-ui is currently in preview! When enabling this, everyone using the new web-ui will become full admin user!!!**
-
-Download the web-ui release via https://github.com/hashtopolis/web-ui/releases
-Unzip the release and open a terminal inside the web-ui folder
-
-```
-unzip web-ui-x.x.x.zip
-cd web-ui
-# Install nodejs, see https://github.com/nodesource/distributions#debinstall
-curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash -
-sudo apt-get install -y nodejs
-# Install Angular and the dependencies
-npm install
-
-# Edit the application file to point it to the hashtopolis server:
-sed -i 's/localhost:8080/<ip of hashtopolis backend server>:8080/g' src/config/default/app/main.ts
-
-# Build a package to be used with apache
-npm run build
-sudo mkdir -p /var/www/hashtopolis-frontend/
-sudo cp -r dist/* /var/www/hashtopolis-frontend/
-sudo chown -R www-data:www-data /var/www/hashtopolis-frontend/
-
-sudo nano /etc/apache2/sites-enabled/000-default.conf
-# Replace the file with roughly the following contents
-# IMPORTANT, if you don't set the HASHTOPOLIS_APIV2_ENABLE environment variable in the config. The APIv2 will not be enabled!
-<VirtualHost *:8080>
-        
-        ServerAdmin webmaster@localhost
-        DocumentRoot /var/www/hashtopolis-backend/src/
-
-        SetEnv HASHTOPOLIS_APIV2_ENABLE 1
-
-        ErrorLog ${APACHE_LOG_DIR}/error.log
-        CustomLog ${APACHE_LOG_DIR}/access.log combined
-
-        <Directory "/var/www/hashtopolis-backend/">
-            AllowOverride All
-        </Directory>
-</VirtualHost>
-
-<VirtualHost *:4200>
-        ServerAdmin webmaster@localhost
-        DocumentRoot /var/www/hashtopolis-frontend
-
-        ErrorLog ${APACHE_LOG_DIR}/error.log
-        CustomLog ${APACHE_LOG_DIR}/access.log combined
-
-</VirtualHost>
-sudo nano /etc/apache2/ports.conf
-# Replace the file with roughly the following contents:
-Listen 8080
-Listen 4200
-sudo systemctl restart apache2
-```
-
-### Video Tutorial (Thanks to winxp5421)
-
-This is for Ubuntu 16.10 and for Hashtopolis release 0.13.1
-
-[Hashtopolis Install video](https://youtu.be/O08gddjVbfc)
