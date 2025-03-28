@@ -11,8 +11,9 @@
 - [ ] adjust server release notes (changelog.md)
 - [ ] rebuild doc pdfs, `pdflatex protocol.tex` and `pdflatex user-api.tex` (if needed)
 - [ ] update src/inc/info.php to new version number
-- [ ] Is dev in sync with the new master?
+- [ ] Is master in sync with dev (If there were changes from dev into master)?
 - [ ] release server
+- [ ] Is dev in sync with the new master?
 - [ ] Update version of web-ui in src/config/default/app/main.ts
 - [ ] release web-ui
 - [ ] docker release, see below
