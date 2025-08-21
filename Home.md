@@ -4,7 +4,7 @@
 
 ## Attention, we have created a new documentation. This outdated wiki will be removed soon and transferred to our new documentation, if not already done.
 
-## Please visit our new page: https://www.docs.hashtopolis.org
+## Please visit our new page: https://docs.hashtopolis.org
 
 In this manual and in Hashtopolis itself, we use several terms. So let's make them clear:
 
